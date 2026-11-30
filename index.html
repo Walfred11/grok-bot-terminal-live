@@ -113,7 +113,13 @@
     a { color: var(--phosphor); }
     .empty { font-size: 12px; color: var(--muted); }
     #chartcap { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
-  </style>
+    .tag.sh{color:#ff5c7a;border-color:#ff5c7a}
+  .tag.lg{color:#3dff8a;border-color:#3dff8a}
+  .tw{overflow-x:auto}
+  table.pt{width:100%;border-collapse:collapse;font-size:11px;min-width:420px}
+  table.pt th{font-weight:normal;opacity:.6;text-align:left;padding:3px 4px}
+  table.pt td{border-top:1px solid rgba(61,255,138,.15);padding:3px 4px}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -247,7 +253,7 @@
 
     let html = "";
     html += '<section class="panel">';
-    html += '<div class="label">FONDO COMÚN · ' + (p.books || 7) + ' ESTRATEGIAS · PAPEL</div>';
+    html += '<div class="label">FONDO COMÚN · ' + (p.books || 8) + ' ESTRATEGIAS · PAPEL</div>';
     html += '<div class="equity ' + tone(p.pnl) + '">' + esc(money(p.equity)) + '</div>';
     html += '<div class="sub"><span class="' + tone(p.pnl) + '">' + esc(signed(p.pnl)) + ' (' + esc(pct(p.returnPct, 2)) + ')</span> ';
     html += '<span class="muted">desde ' + esc(money(p.startingBalance)) + ' iniciales</span></div>';
@@ -299,11 +305,38 @@
     }
     html += '</section>';
 
+
+    const rd = data.radar;
+    if (rd) {
+      const rk = rd.risk || {};
+      const evs = (x) => x == null ? "—" : (x >= 0 ? "+" : "") + Number(x).toFixed(2) + "R";
+      html += '<section class="panel"><div class="label">RADAR L/S · LARGOS Y CORTOS · PAPEL</div>';
+      html += '<div class="sub"><span class="' + tone(rd.equity - 105) + '">' + esc(money(rd.equity)) + ' (' + esc(pct(rd.returnPct, 2)) + ')</span> <span class="muted">' + esc(rd.status || "") + '</span></div>';
+      html += '<div class="row"><span>Pérdida máx/trade $' + Number(rk.maxLossPerTradeUsd || 0).toFixed(2) + '</span>';
+      html += '<span>Hoy <span class="' + tone(rk.todayPnlUsd) + '">' + esc(signed(rk.todayPnlUsd || 0)) + '</span> (tope −' + (rk.dailyLossLimitPct || 2) + '%)</span>';
+      html += '<span>Caída ' + Number(rk.drawdownPct || 0).toFixed(1) + '% (freno ' + (rk.killSwitchDdPct || 6) + '%)</span>';
+      html += '<span>Exposición L ' + Math.round(rk.longExposurePct || 0) + '% · S ' + Math.round(rk.shortExposurePct || 0) + '%</span></div>';
+      if (rk.killed) html += '<p class="down">FRENO TOTAL activo: no abre nada hasta revisión.</p>';
+      else if (rk.dailyHalted) html += '<p class="down">Tope diario alcanzado: sin entradas hasta mañana.</p>';
+      html += '<div class="label" style="margin-top:8px">PATRONES · VALOR ESPERADO (R) Y ACIERTO</div><div class="tw"><table class="pt"><tr><th>Patrón</th><th>Backtest</th><th>Papel</th><th>VE usado</th><th></th></tr>';
+      for (const q of rd.patterns || []) {
+        html += '<tr><td>' + esc(q.label) + '</td><td>' + (q.priorN ? esc(evs(q.priorEvR)) + ' · ' + Math.round(q.priorHitRate || 0) + '% · n' + q.priorN : '—') + '</td>';
+        html += '<td class="' + tone(q.pnlUsd) + '">' + (q.n ? esc(evs(q.evR)) + ' · ' + Math.round(q.hitRate || 0) + '% · n' + q.n : '—') + '</td>';
+        html += '<td class="' + tone(q.evBlendR || 0) + '">' + esc(evs(q.evBlendR)) + '</td><td class="' + (q.enabled ? 'up' : 'muted') + '">' + (q.enabled ? 'activo' : 'bloqueado') + '</td></tr>';
+      }
+      html += '</table></div>';
+      const hot = (rd.signals || []).filter((x) => /^(LARGO|CORTO)/.test(x.signal));
+      html += '<div class="label" style="margin-top:8px">SEÑALES LISTAS AHORA</div>';
+      if (!hot.length) html += '<p class="empty">Ninguna señal pasa el filtro de alta convicción en este momento.</p>';
+      for (const x of hot) html += '<div class="line"><span>' + (x.signal.indexOf("CORTO") === 0 ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(x.symbol) + ' <span class="muted">' + esc(x.detail) + '</span></span><span>' + esc(x.signal) + '</span></div>';
+      html += '</section>';
+    }
+
     html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · TODO EL FONDO</div>';
     if (!opens.length) html += '<p class="empty">Ninguna estrategia tiene posiciones abiertas.</p>';
     else {
       for (const o of opens) {
-        html += '<div class="line"><span><span class="tag">' + esc(o.book || "") + '</span>$' + esc(o.symbol);
+        html += '<div class="line"><span><span class="tag">' + esc(o.book || "") + '</span>' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : (o.bookId === "radar" ? '<span class="tag lg">LONG</span>' : '')) + '$' + esc(o.symbol);
         html += (o.openedAt ? ' <span class="muted">desde ' + esc(clock(o.openedAt, false)) + '</span>' : '') + '</span>';
         html += '<span class="' + tone(o.pnl) + '">' + esc(signed(o.pnl)) + ' (' + esc(pct(o.pnlPct, 1)) + ')</span></div>';
       }
@@ -314,7 +347,7 @@
     if (!trades.length) html += '<p class="empty">Aún no hay operaciones cerradas.</p>';
     else {
       for (const t of trades) {
-        html += '<div class="line"><span><span class="tag">' + esc(t.book || "") + '</span>$' + esc(t.symbol);
+        html += '<div class="line"><span><span class="tag">' + esc(t.book || "") + '</span>' + (t.side === "short" ? '<span class="tag sh">SHORT</span>' : (t.bookId === "radar" ? '<span class="tag lg">LONG</span>' : '')) + '$' + esc(t.symbol) + (t.r != null ? ' <span class="muted">' + (t.r >= 0 ? "+" : "") + Number(t.r).toFixed(2) + 'R</span>' : '');
         html += (t.closedAt ? ' <span class="muted">' + esc(dayTime(t.closedAt)) + '</span>' : '');
         if (t.reason) html += ' <span class="muted">· ' + esc(t.reason) + '</span>';
         html += '</span><span class="' + tone(t.pnl) + '">' + esc(signed(t.pnl)) + ' (' + esc(pct(t.pnlPct, 1)) + ')</span></div>';
@@ -330,7 +363,7 @@
     }
 
     $("app").innerHTML = html;
-    drawCurve($("curve"), data.curve || [], p.startingBalance || 735);
+    drawCurve($("curve"), data.curve || [], p.startingBalance || 840);
 
     const pub = data.publishedAt || data.sourceUpdatedAt;
     const age = pub ? Math.max(0, Math.round((Date.now() - pub) / 1000)) : null;
