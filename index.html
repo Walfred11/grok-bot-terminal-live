@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#070b09" />
-  <meta name="description" content="Fondo común del Grok Bot Terminal en modo papel. Enlace estable." />
-  <title>Grok Bot Terminal · Fondo común</title>
+  <meta name="description" content="Fondo 300 del Grok Bot Terminal en modo papel (300 MXN, un solo portafolio). Enlace estable." />
+  <title>Grok Bot Terminal · Fondo 300</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
@@ -113,7 +113,10 @@
     a { color: var(--phosphor); }
     .empty { font-size: 12px; color: var(--muted); }
     #chartcap { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
-    .tag.sh{color:#ff5c7a;border-color:#ff5c7a}
+      details.archive { margin-top: 20px; border: 1px solid var(--border); padding: 10px; background: var(--panel); }
+    details.archive > summary { cursor: pointer; color: var(--muted); letter-spacing: 0.16em; font-size: 10px; text-transform: uppercase; }
+    details.archive[open] > summary { margin-bottom: 12px; }
+  .tag.sh{color:#ff5c7a;border-color:#ff5c7a}
   .tag.lg{color:#3dff8a;border-color:#3dff8a}
   .tw{overflow-x:auto}
   table.pt{width:100%;border-collapse:collapse;font-size:11px;min-width:420px}
@@ -126,7 +129,7 @@
     <header>
       <div>
         <div class="kicker">Grok Bot Terminal · papel</div>
-        <h1>FONDO COMÚN</h1>
+        <h1>FONDO 300</h1>
       </div>
       <div>
         <div class="clock" id="clock">--:--:--</div>
@@ -134,9 +137,9 @@
       </div>
     </header>
     <div id="banner" class="banner" hidden></div>
-    <div id="app"><p class="empty">Cargando el fondo común…</p></div>
+    <div id="app"><p class="empty">Cargando el Fondo 300…</p></div>
     <footer>
-      Vista estable de solo lectura, modo papel. No es una recomendación de inversión.
+      Vista estable de solo lectura, modo papel. Un solo fondo (300 MXN). No es una recomendación de inversión.
       Se actualiza sola cada ~80 segundos. Los datos salen de un snapshot público, no del túnel de Cloudflare.
     </footer>
   </div>
@@ -192,6 +195,19 @@
   }
   function share(n) { return ((n || 0) * 100).toFixed(1) + "%"; }
 
+  function moneyMxn(n, digits = 2) {
+    if (n == null || !Number.isFinite(n)) return "—";
+    const abs = Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return (n < 0 ? "-" : "") + abs + " MXN";
+  }
+  function signedMxn(n) {
+    if (n == null || !Number.isFinite(n)) return "—";
+    const abs = Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (n > 0 ? "+" : n < 0 ? "-" : "") + abs + " MXN";
+  }
+  function evs(x) { return x == null || !Number.isFinite(x) ? "—" : (x >= 0 ? "+" : "") + Number(x).toFixed(3) + "R"; }
+
+
   function tickClock() { $("clock").textContent = clock(); }
 
   async function loadSnapshot() {
@@ -243,6 +259,9 @@
   }
 
   function render(data, stale) {
+    const f3 = data.fondo300 || {};
+    const m3 = f3.metrics || {};
+    const rk3 = f3.risk || {};
     const p = data.pool || {};
     const m = p.metrics || {};
     const pf = m.profitFactorInfinite ? "∞" : (m.profitFactor == null ? "—" : Number(m.profitFactor).toFixed(2));
@@ -250,10 +269,114 @@
     const maxAbs = Math.max(0.01, ...contrib.map((c) => Math.abs(c.pnl || 0)));
     const opens = p.openPositions || [];
     const trades = data.closedTrades || [];
+    const fx = f3.fxMxnPerUsd || 19.6598;
+    const eqMxn = f3.equityMxn != null ? f3.equityMxn : (f3.equity != null ? Math.round(f3.equity * fx * 100) / 100 : 300);
+    const cashMxn = f3.cashMxn != null ? f3.cashMxn : (f3.cash != null ? Math.round(f3.cash * fx * 100) / 100 : 300);
+    const pnlMxn = f3.pnlMxn != null ? f3.pnlMxn : (f3.pnl != null ? Math.round(f3.pnl * fx * 100) / 100 : 0);
+    const todayMxn = f3.todayPnlMxn != null ? f3.todayPnlMxn : (f3.todayPnl != null ? Math.round(f3.todayPnl * fx * 100) / 100 : 0);
+    const wins = m3.wins ?? 0;
+    const losses = m3.losses ?? 0;
+    const closed = m3.closed ?? 0;
 
     let html = "";
     html += '<section class="panel">';
-    html += '<div class="label">FONDO COMÚN · ' + (p.books || 8) + ' ESTRATEGIAS · PAPEL</div>';
+    html += '<div class="label">FONDO 300 · UN SOLO PORTAFOLIO · 300 MXN · SOLO PAPEL</div>';
+    if (f3.id) {
+      html += '<div class="equity ' + tone(f3.pnl) + '">' + esc(moneyMxn(eqMxn)) + '</div>';
+      html += '<div class="sub"><span class="muted">' + esc(money(f3.equity)) + ' USD</span> · ';
+      html += '<span class="' + tone(f3.pnl) + '">' + esc(signedMxn(pnlMxn)) + ' / ' + esc(signed(f3.pnl)) + ' (' + esc(pct(f3.returnPct, 2)) + ')</span></div>';
+      html += '<div class="row">';
+      html += '<span>Hoy <span class="' + tone(f3.todayPnl) + '">' + esc(signedMxn(todayMxn)) + '</span></span>';
+      html += '<span>Efectivo ' + esc(moneyMxn(cashMxn)) + ' · ' + esc(money(f3.cash)) + '</span>';
+      html += '<span>' + esc(f3.status || "") + '</span>';
+      html += '</div>';
+    } else {
+      html += '<p class="empty">Todavía no llega el snapshot del Fondo 300. Reintenta en un minuto.</p>';
+    }
+    html += '</section>';
+
+    html += '<section class="grid">';
+    const boxes = [
+      ["CERRADAS", String(closed), ""],
+      ["GANADAS", String(wins), "up"],
+      ["PERDIDAS", String(losses), "down"],
+      ["% ACIERTO", m3.winRate == null ? "—" : Math.round(m3.winRate) + "%", ""],
+      ["CAÍDA MÁX", m3.maxDrawdownPct == null ? "—" : "−" + Number(m3.maxDrawdownPct).toFixed(1) + "%", "down"],
+      ["ABIERTAS", String(m3.openCount ?? (f3.openPositions || []).length), ""],
+    ];
+    for (const [lab, val, cls] of boxes) {
+      html += '<div class="box"><div class="label">' + lab + '</div><div class="v ' + cls + '">' + esc(val) + '</div></div>';
+    }
+    html += '</section>';
+
+    if ((f3.models || []).length) {
+      html += '<section class="panel" style="margin-top:12px"><div class="label">MODELOS QUE ALIMENTAN EL FONDO</div>';
+      for (const s of f3.models) {
+        html += '<div class="line"><span>' + esc(s.short || "") + ' · ' + esc(s.name || "") + ' · ' + (s.enabled ? Math.round((s.weight || 0) * 100) + "%" : "OFF") + '</span>';
+        html += '<span class="' + tone(s.pnl || 0) + '">' + esc(evs(s.evBlendR)) + ' mezclado · papel ' + (s.paperN ? esc(evs(s.paperEvR)) + " · " + (s.paperWins || 0) + "/" + s.paperN : "0/0") + '</span></div>';
+      }
+      html += '</section>';
+    }
+
+    html += '<section class="panel"><div class="label">CURVA DEL FONDO 300</div>';
+    html += '<svg class="curve" id="curve300" preserveAspectRatio="none"></svg>';
+    html += '<div id="chartcap"><span>línea punteada = ' + esc(money(f3.startingUsd || 15.26)) + ' / 300 MXN</span></div></section>';
+
+    html += '<section class="panel"><div class="label">LÍMITES DE RIESGO</div><div class="row">';
+    html += '<span>Tope diario −' + (rk3.dailyLossLimitPct || 10) + '% · hoy ' + esc(signed(rk3.todayPnl)) + (rk3.dailyHalted ? ' · frenado' : '') + '</span>';
+    html += '<span>Freno −' + (rk3.killSwitchDdPct || 20) + '% · caída ' + Number(rk3.drawdownPct || 0).toFixed(1) + '%' + (rk3.killed ? ' · activado' : '') + '</span>';
+    html += '<span>Piso ' + esc(money(rk3.equityFloorUsd || 2)) + (rk3.floorHit ? ' · tocado' : '') + '</span>';
+    if (rk3.minTradeUsd) html += '<span>Mínimo ' + esc(money(rk3.minTradeUsd)) + '</span>';
+    html += '</div></section>';
+
+    html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · FONDO 300</div>';
+    const fopens = f3.openPositions || [];
+    if (!fopens.length) html += '<p class="empty">Ninguna. El fondo espera una señal de E o del Radar.</p>';
+    else {
+      for (const o of fopens) {
+        html += '<div class="line"><span><span class="tag">' + esc(o.model || o.sleeve || "") + '</span>' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(o.symbol) + '</span>';
+        html += '<span class="' + tone(o.pnl) + '">' + esc(signed(o.pnl)) + ' (' + esc(pct(o.pnlPct, 1)) + ')</span></div>';
+      }
+    }
+    html += '</section>';
+
+    html += '<section class="panel"><div class="label">CIERRES · MODELO QUE LOS ORIGINÓ</div>';
+    const ftrades = f3.recentTrades || [];
+    if (!ftrades.length) html += '<p class="empty">0 ganadas · 0 perdidas. Todavía no hay operaciones de este fondo.</p>';
+    else {
+      for (const tr of ftrades) {
+        const short = (f3.models || []).find((x) => x.id === tr.modelId);
+        html += '<div class="line"><span><span class="tag">' + esc((short && short.short) || tr.modelId || "") + '</span>' + esc(tr.symbol);
+        html += (tr.rMultiple != null ? ' <span class="muted">' + (tr.rMultiple >= 0 ? "+" : "") + Number(tr.rMultiple).toFixed(2) + 'R</span>' : '');
+        html += (tr.closedAt ? ' <span class="muted">' + esc(dayTime(tr.closedAt)) + '</span>' : '');
+        if (tr.reason) html += ' <span class="muted">· ' + esc(tr.reason) + '</span>';
+        html += '</span><span class="' + tone(tr.realizedPnl) + '">' + esc(signed(tr.realizedPnl)) + ' (' + esc(pct(tr.pnlPct, 1)) + ')</span></div>';
+      }
+    }
+    html += '</section>';
+
+    if ((f3.weightLog || []).length) {
+      html += '<section class="panel"><div class="label">EVOLUCIÓN DE PESOS</div>';
+      for (const c of f3.weightLog) {
+        const be = (c.before || {})["committee-e"], ae = (c.after || {})["committee-e"];
+        const br = (c.before || {}).radar, ar = (c.after || {}).radar;
+        html += '<div class="line"><span>' + (c.ts ? esc(dayTime(c.ts)) : "") + ' · E ' + Math.round((be || 0) * 100) + '% → ' + Math.round((ae || 0) * 100) + '% · Radar ' + Math.round((br || 0) * 100) + '% → ' + Math.round((ar || 0) * 100) + '%' + (c.rolledBack ? ' · revertido' : '') + '</span><span class="muted">' + esc(c.reason || "") + '</span></div>';
+      }
+      html += '</section>';
+    }
+
+    const tun = data.tunnelUrl;
+    if (data.tunnelUp && tun) {
+      html += '<a class="full" href="' + esc(tun) + '" rel="noopener noreferrer">VISTA COMPLETA (túnel en vivo)</a>';
+    } else {
+      html += '<div class="full off">VISTA COMPLETA NO DISPONIBLE (el túnel no está en línea)</div>';
+    }
+
+    // Historical 8-book pool, collapsed.
+    html += '<details class="archive"><summary>Archivo histórico de pruebas · fondo común de 8 libros · no es el Fondo 300</summary>';
+
+    html += '<section class="panel">';
+    html += '<div class="label">FONDO COMÚN (ARCHIVO) · ' + (p.books || 8) + ' ESTRATEGIAS · PAPEL</div>';
     html += '<div class="equity ' + tone(p.pnl) + '">' + esc(money(p.equity)) + '</div>';
     html += '<div class="sub"><span class="' + tone(p.pnl) + '">' + esc(signed(p.pnl)) + ' (' + esc(pct(p.returnPct, 2)) + ')</span> ';
     html += '<span class="muted">desde ' + esc(money(p.startingBalance)) + ' iniciales</span></div>';
@@ -262,30 +385,16 @@
     html += '<span>Realizado <span class="' + tone(p.realizedPnl) + '">' + esc(signed(p.realizedPnl)) + '</span></span>';
     html += '<span>No realizado <span class="' + tone(p.unrealizedPnl) + '">' + esc(signed(p.unrealizedPnl)) + '</span></span>';
     html += '<span>Efectivo ' + esc(money(p.cash)) + '</span>';
+    html += '<span>G/P ' + (m.wins ?? 0) + '/' + (m.losses ?? 0) + '</span>';
     html += '</div></section>';
 
-    html += '<section class="grid">';
-    const boxes = [
-      ["CERRADAS", String(m.closed ?? 0), ""],
-      ["GANADAS", String(m.wins ?? 0), "up"],
-      ["PERDIDAS", String(m.losses ?? 0), "down"],
-      ["% ACIERTO", m.winRate == null ? "—" : Math.round(m.winRate) + "%", ""],
-      ["FACTOR GANANCIA", pf, ""],
-      ["CAÍDA MÁX", m.maxDrawdownPct == null ? "—" : "−" + Number(m.maxDrawdownPct).toFixed(1) + "%", "down"],
-      ["ABIERTAS", String(m.openCount ?? opens.length), ""],
-    ];
-    for (const [lab, val, cls] of boxes) {
-      html += '<div class="box"><div class="label">' + lab + '</div><div class="v ' + cls + '">' + esc(val) + '</div></div>';
-    }
-    html += '</section>';
-
-    html += '<section class="panel" style="margin-top:12px">';
-    html += '<div class="label">CURVA DEL FONDO</div>';
+    html += '<section class="panel">';
+    html += '<div class="label">CURVA DEL FONDO COMÚN (ARCHIVO)</div>';
     html += '<svg class="curve" id="curve" preserveAspectRatio="none"></svg>';
     html += '<div id="chartcap"><span>' + (p.historyFrom ? esc(dayTime(p.historyFrom)) : "—") + '</span>';
     html += '<span>línea punteada = ' + esc(money(p.startingBalance)) + '</span></div></section>';
 
-    html += '<section class="panel"><div class="label">QUIÉN APORTA AL FONDO</div>';
+    html += '<section class="panel"><div class="label">QUIÉN APORTA (ARCHIVO)</div>';
     if (!contrib.length) html += '<p class="empty">Sin estrategias todavía.</p>';
     for (const c of contrib) {
       const left = c.pnl < 0 ? (Math.abs(c.pnl) / maxAbs) * 100 : 0;
@@ -300,78 +409,24 @@
       html += '<div class="meta"><span>' + esc(money(c.equity)) + '</span><span>peso ' + esc(share(c.weight)) + '</span>';
       html += '<span>hoy <span class="' + tone(c.todayPnl) + '">' + esc(signed(c.todayPnl)) + '</span></span>';
       html += '<span>' + (c.closed || 0) + ' cerradas' + (c.openCount ? ' · ' + c.openCount + ' abiertas' : '') + '</span>';
-      html += '<span>acierto ' + (c.winRate == null ? "—" : Math.round(c.winRate) + "%") + '</span>';
-      html += '<span>caída ' + (c.maxDrawdownPct == null ? "—" : Number(c.maxDrawdownPct).toFixed(1) + "%") + '</span></div></div>';
+      html += '<span>acierto ' + (c.winRate == null ? "—" : Math.round(c.winRate) + "%") + '</span></div></div>';
     }
     html += '</section>';
-
 
     const rd = data.radar;
     if (rd) {
       const rk = rd.risk || {};
-      const evs = (x) => x == null ? "—" : (x >= 0 ? "+" : "") + Number(x).toFixed(2) + "R";
-      html += '<section class="panel"><div class="label">RADAR L/S · LARGOS Y CORTOS · PAPEL</div>';
+      const evr = (x) => x == null ? "—" : (x >= 0 ? "+" : "") + Number(x).toFixed(2) + "R";
+      html += '<section class="panel"><div class="label">RADAR L/S (ARCHIVO DEL LIBRO) · PAPEL</div>';
       html += '<div class="sub"><span class="' + tone(rd.equity - 105) + '">' + esc(money(rd.equity)) + ' (' + esc(pct(rd.returnPct, 2)) + ')</span> <span class="muted">' + esc(rd.status || "") + '</span></div>';
       html += '<div class="row"><span>Pérdida máx/trade $' + Number(rk.maxLossPerTradeUsd || 0).toFixed(2) + '</span>';
       html += '<span>Hoy <span class="' + tone(rk.todayPnlUsd) + '">' + esc(signed(rk.todayPnlUsd || 0)) + '</span> (tope −' + (rk.dailyLossLimitPct || 2) + '%)</span>';
-      html += '<span>Caída ' + Number(rk.drawdownPct || 0).toFixed(1) + '% (freno ' + (rk.killSwitchDdPct || 6) + '%)</span>';
-      html += '<span>Exposición L ' + Math.round(rk.longExposurePct || 0) + '% · S ' + Math.round(rk.shortExposurePct || 0) + '%</span></div>';
-      if (rk.killed) html += '<p class="down">FRENO TOTAL activo: no abre nada hasta revisión.</p>';
-      else if (rk.dailyHalted) html += '<p class="down">Tope diario alcanzado: sin entradas hasta mañana.</p>';
-      html += '<div class="label" style="margin-top:8px">PATRONES · VALOR ESPERADO (R) Y ACIERTO</div><div class="tw"><table class="pt"><tr><th>Patrón</th><th>Backtest</th><th>Papel</th><th>VE usado</th><th></th></tr>';
-      for (const q of rd.patterns || []) {
-        html += '<tr><td>' + esc(q.label) + '</td><td>' + (q.priorN ? esc(evs(q.priorEvR)) + ' · ' + Math.round(q.priorHitRate || 0) + '% · n' + q.priorN : '—') + '</td>';
-        html += '<td class="' + tone(q.pnlUsd) + '">' + (q.n ? esc(evs(q.evR)) + ' · ' + Math.round(q.hitRate || 0) + '% · n' + q.n : '—') + '</td>';
-        html += '<td class="' + tone(q.evBlendR || 0) + '">' + esc(evs(q.evBlendR)) + '</td><td class="' + (q.enabled ? 'up' : 'muted') + '">' + (q.enabled ? 'activo' : 'bloqueado') + '</td></tr>';
-      }
-      html += '</table></div>';
-      const hot = (rd.signals || []).filter((x) => /^(LARGO|CORTO)/.test(x.signal));
-      html += '<div class="label" style="margin-top:8px">SEÑALES LISTAS AHORA</div>';
-      if (!hot.length) html += '<p class="empty">Ninguna señal pasa el filtro de alta convicción en este momento.</p>';
-      for (const x of hot) html += '<div class="line"><span>' + (x.signal.indexOf("CORTO") === 0 ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(x.symbol) + ' <span class="muted">' + esc(x.detail) + '</span></span><span>' + esc(x.signal) + '</span></div>';
+      html += '<span>Caída ' + Number(rk.drawdownPct || 0).toFixed(1) + '% (freno ' + (rk.killSwitchDdPct || 6) + '%)</span></div>';
       html += '</section>';
     }
 
-
-    const f3 = data.fondo300;
-    if (f3) {
-      const rk = f3.risk || {};
-      html += '<section class="panel"><div class="label">FONDO 300 · 300 MXN · SOLO PAPEL · FUERA DEL FONDO COMÚN</div>';
-      html += '<div class="equity ' + tone(f3.pnl) + '">' + esc(money(f3.equity)) + '</div>';
-      html += '<div class="sub"><span class="' + tone(f3.pnl) + '">' + esc(signed(f3.pnl)) + ' (' + esc(pct(f3.returnPct, 2)) + ')</span> ';
-      html += '<span class="muted">desde ' + esc(money(f3.startingUsd)) + ' · ' + (f3.startingMxn || 300) + ' MXN</span></div>';
-      html += '<div class="row">';
-      html += '<span>Hoy <span class="' + tone(f3.todayPnl) + '">' + esc(signed(f3.todayPnl)) + '</span></span>';
-      html += '<span>Efectivo ' + esc(money(f3.cash)) + '</span>';
-      html += '<span>' + esc(f3.status || "") + '</span>';
-      html += '</div>';
-      if (f3.fxName) {
-        html += '<p class="empty" style="margin-top:8px">' + esc(f3.fxName) + ': ' + esc(String(f3.fxMxnPerUsd)) + ' MXN/USD. Fuente: ' + esc(f3.fxUrl || "") + '</p>';
-      }
-      html += '<div class="label" style="margin-top:8px">MANGAS</div>';
-      for (const s of f3.sleeves || []) {
-        html += '<div class="line"><span>' + esc(s.short || "") + ' · ' + esc(s.name || "") + ' · ' + Math.round((s.weight || 0) * 100) + '% · ' + (s.startingMxn || 0) + ' MXN</span>';
-        html += '<span class="' + tone(s.pnl) + '">' + esc(money(s.equity)) + ' · ' + esc(signed(s.pnl)) + '</span></div>';
-      }
-      html += '<div class="label" style="margin-top:8px">LÍMITES</div>';
-      html += '<div class="row"><span>Tope diario −' + (rk.dailyLossLimitPct || 10) + '% · hoy ' + esc(signed(rk.todayPnlUsd)) + (rk.dailyHalted ? ' · frenado' : '') + '</span>';
-      html += '<span>Freno ' + (rk.killSwitchDdPct || 20) + '% · caída ' + Number(rk.drawdownPct || 0).toFixed(1) + '%' + (rk.killed ? ' · activado' : '') + '</span>';
-      html += '<span>Piso ' + esc(money(rk.equityFloorUsd || 2)) + (rk.floorHit ? ' · tocado' : '') + '</span></div>';
-      if ((f3.openPositions || []).length) {
-        html += '<div class="label" style="margin-top:8px">ABIERTAS EN EL FONDO 300</div>';
-        for (const o of f3.openPositions) {
-          html += '<div class="line"><span>' + esc(o.sleeve || "") + ' · ' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(o.symbol) + '</span>';
-          html += '<span class="' + tone(o.pnl) + '">' + esc(signed(o.pnl)) + ' (' + esc(pct(o.pnlPct, 1)) + ')</span></div>';
-        }
-      }
-      if ((f3.curve || []).length >= 2) {
-        html += '<svg class="curve" id="curve300" preserveAspectRatio="none" style="margin-top:8px"></svg>';
-      }
-      html += '</section>';
-    }
-
-    html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · TODO EL FONDO</div>';
-    if (!opens.length) html += '<p class="empty">Ninguna estrategia tiene posiciones abiertas.</p>';
+    html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · ARCHIVO</div>';
+    if (!opens.length) html += '<p class="empty">Ninguna estrategia del archivo tiene posiciones abiertas.</p>';
     else {
       for (const o of opens) {
         html += '<div class="line"><span><span class="tag">' + esc(o.book || "") + '</span>' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : (o.bookId === "radar" ? '<span class="tag lg">LONG</span>' : '')) + '$' + esc(o.symbol);
@@ -381,8 +436,8 @@
     }
     html += '</section>';
 
-    html += '<section class="panel"><div class="label">CIERRES RECIENTES</div>';
-    if (!trades.length) html += '<p class="empty">Aún no hay operaciones cerradas.</p>';
+    html += '<section class="panel"><div class="label">CIERRES RECIENTES · ARCHIVO</div>';
+    if (!trades.length) html += '<p class="empty">Aún no hay operaciones cerradas en el archivo.</p>';
     else {
       for (const t of trades) {
         html += '<div class="line"><span><span class="tag">' + esc(t.book || "") + '</span>' + (t.side === "short" ? '<span class="tag sh">SHORT</span>' : (t.bookId === "radar" ? '<span class="tag lg">LONG</span>' : '')) + '$' + esc(t.symbol) + (t.r != null ? ' <span class="muted">' + (t.r >= 0 ? "+" : "") + Number(t.r).toFixed(2) + 'R</span>' : '');
@@ -391,18 +446,11 @@
         html += '</span><span class="' + tone(t.pnl) + '">' + esc(signed(t.pnl)) + ' (' + esc(pct(t.pnlPct, 1)) + ')</span></div>';
       }
     }
-    html += '</section>';
-
-    const tun = data.tunnelUrl;
-    if (data.tunnelUp && tun) {
-      html += '<a class="full" href="' + esc(tun) + '" rel="noopener noreferrer">VISTA COMPLETA (túnel en vivo)</a>';
-    } else {
-      html += '<div class="full off">VISTA COMPLETA NO DISPONIBLE (el túnel no está en línea)</div>';
-    }
+    html += '</section></details>';
 
     $("app").innerHTML = html;
-    drawCurve($("curve"), data.curve || [], p.startingBalance || 840);
-    if (data.fondo300 && $("curve300")) drawCurve($("curve300"), data.fondo300.curve || [], data.fondo300.startingUsd || 15.26);
+    if ($("curve300")) drawCurve($("curve300"), f3.curve || [], f3.startingUsd || 15.26);
+    if ($("curve")) drawCurve($("curve"), data.curve || [], p.startingBalance || 840);
 
     const pub = data.publishedAt || data.sourceUpdatedAt;
     const age = pub ? Math.max(0, Math.round((Date.now() - pub) / 1000)) : null;
