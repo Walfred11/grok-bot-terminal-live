@@ -332,6 +332,44 @@
       html += '</section>';
     }
 
+
+    const f3 = data.fondo300;
+    if (f3) {
+      const rk = f3.risk || {};
+      html += '<section class="panel"><div class="label">FONDO 300 · 300 MXN · SOLO PAPEL · FUERA DEL FONDO COMÚN</div>';
+      html += '<div class="equity ' + tone(f3.pnl) + '">' + esc(money(f3.equity)) + '</div>';
+      html += '<div class="sub"><span class="' + tone(f3.pnl) + '">' + esc(signed(f3.pnl)) + ' (' + esc(pct(f3.returnPct, 2)) + ')</span> ';
+      html += '<span class="muted">desde ' + esc(money(f3.startingUsd)) + ' · ' + (f3.startingMxn || 300) + ' MXN</span></div>';
+      html += '<div class="row">';
+      html += '<span>Hoy <span class="' + tone(f3.todayPnl) + '">' + esc(signed(f3.todayPnl)) + '</span></span>';
+      html += '<span>Efectivo ' + esc(money(f3.cash)) + '</span>';
+      html += '<span>' + esc(f3.status || "") + '</span>';
+      html += '</div>';
+      if (f3.fxName) {
+        html += '<p class="empty" style="margin-top:8px">' + esc(f3.fxName) + ': ' + esc(String(f3.fxMxnPerUsd)) + ' MXN/USD. Fuente: ' + esc(f3.fxUrl || "") + '</p>';
+      }
+      html += '<div class="label" style="margin-top:8px">MANGAS</div>';
+      for (const s of f3.sleeves || []) {
+        html += '<div class="line"><span>' + esc(s.short || "") + ' · ' + esc(s.name || "") + ' · ' + Math.round((s.weight || 0) * 100) + '% · ' + (s.startingMxn || 0) + ' MXN</span>';
+        html += '<span class="' + tone(s.pnl) + '">' + esc(money(s.equity)) + ' · ' + esc(signed(s.pnl)) + '</span></div>';
+      }
+      html += '<div class="label" style="margin-top:8px">LÍMITES</div>';
+      html += '<div class="row"><span>Tope diario −' + (rk.dailyLossLimitPct || 10) + '% · hoy ' + esc(signed(rk.todayPnlUsd)) + (rk.dailyHalted ? ' · frenado' : '') + '</span>';
+      html += '<span>Freno ' + (rk.killSwitchDdPct || 20) + '% · caída ' + Number(rk.drawdownPct || 0).toFixed(1) + '%' + (rk.killed ? ' · activado' : '') + '</span>';
+      html += '<span>Piso ' + esc(money(rk.equityFloorUsd || 2)) + (rk.floorHit ? ' · tocado' : '') + '</span></div>';
+      if ((f3.openPositions || []).length) {
+        html += '<div class="label" style="margin-top:8px">ABIERTAS EN EL FONDO 300</div>';
+        for (const o of f3.openPositions) {
+          html += '<div class="line"><span>' + esc(o.sleeve || "") + ' · ' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(o.symbol) + '</span>';
+          html += '<span class="' + tone(o.pnl) + '">' + esc(signed(o.pnl)) + ' (' + esc(pct(o.pnlPct, 1)) + ')</span></div>';
+        }
+      }
+      if ((f3.curve || []).length >= 2) {
+        html += '<svg class="curve" id="curve300" preserveAspectRatio="none" style="margin-top:8px"></svg>';
+      }
+      html += '</section>';
+    }
+
     html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · TODO EL FONDO</div>';
     if (!opens.length) html += '<p class="empty">Ninguna estrategia tiene posiciones abiertas.</p>';
     else {
@@ -364,6 +402,7 @@
 
     $("app").innerHTML = html;
     drawCurve($("curve"), data.curve || [], p.startingBalance || 840);
+    if (data.fondo300 && $("curve300")) drawCurve($("curve300"), data.fondo300.curve || [], data.fondo300.startingUsd || 15.26);
 
     const pub = data.publishedAt || data.sourceUpdatedAt;
     const age = pub ? Math.max(0, Math.round((Date.now() - pub) / 1000)) : null;
