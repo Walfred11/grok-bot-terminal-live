@@ -327,7 +327,9 @@
     html += '<span>Freno −' + (rk3.killSwitchDdPct || 20) + '% · caída ' + Number(rk3.drawdownPct || 0).toFixed(1) + '%' + (rk3.killed ? ' · activado' : '') + '</span>';
     html += '<span>Piso ' + esc(money(rk3.equityFloorUsd || 2)) + (rk3.floorHit ? ' · tocado' : '') + '</span>';
     if (rk3.minTradeUsd) html += '<span>Mínimo ' + esc(money(rk3.minTradeUsd)) + '</span>';
-    html += '</div></section>';
+    html += '</div>';
+    html += '<p class="empty" style="margin-top:8px">Reglas de esta corrida: no recomprar una moneda en las 24 h siguientes a que toque su stop; no recomprar más de 15% arriba de su última venta; solo 1 posición abierta mientras la caída desde el máximo pase de 10% (si no, máx. 2).</p>';
+    html += '</section>';
 
     html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · FONDO 300</div>';
     const fopens = f3.openPositions || [];
@@ -373,6 +375,28 @@
     }
 
     // Historical 8-book pool, collapsed.
+    const runs = f3.runs || [];
+    if (runs.length) {
+      html += '<details class="archive"><summary>Archivo histórico · corridas anteriores del Fondo 300</summary>';
+      for (const run of runs) {
+        const rm = run.metrics || {};
+        const rpf = rm.profitFactor == null ? "—" : Number(rm.profitFactor).toFixed(2);
+        html += '<section class="panel"><div class="label">' + esc(run.label || "Corrida") + ' · ARCHIVADA · PAPEL</div>';
+        html += '<div class="sub"><span class="' + tone(run.pnl) + '">' + esc(moneyMxn(run.endingMxn)) + ' / ' + esc(money(run.endingUsd)) + ' (' + esc(pct(run.returnPct, 2)) + ')</span></div>';
+        html += '<div class="row"><span>' + (rm.closed || 0) + ' cierres · ' + (rm.wins || 0) + ' ganadas · ' + (rm.losses || 0) + ' perdidas</span>';
+        html += '<span>factor ' + rpf + '</span>';
+        html += '<span>caída máx. ' + (rm.maxDrawdownPct == null ? "—" : "−" + Number(rm.maxDrawdownPct).toFixed(1) + "%") + '</span>';
+        if (run.haltReason) html += '<span class="down">' + esc(run.haltReason) + '</span>';
+        html += '</div>';
+        for (const tr of run.trades || []) {
+          html += '<div class="line"><span>' + esc(tr.symbol || "") + (tr.reason ? ' <span class="muted">· ' + esc(tr.reason) + '</span>' : '') + (tr.closedAt ? ' <span class="muted">' + esc(dayTime(tr.closedAt)) + '</span>' : '') + '</span>';
+          html += '<span class="' + tone(tr.realizedPnl) + '">' + esc(signed(tr.realizedPnl)) + ' (' + esc(pct(tr.pnlPct, 1)) + ')</span></div>';
+        }
+        html += '</section>';
+      }
+      html += '</details>';
+    }
+
     html += '<details class="archive"><summary>Archivo histórico de pruebas · fondo común de 8 libros · no es el Fondo 300</summary>';
 
     html += '<section class="panel">';
