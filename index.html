@@ -329,6 +329,15 @@
     if (rk3.minTradeUsd) html += '<span>Mínimo ' + esc(money(rk3.minTradeUsd)) + '</span>';
     html += '</div>';
     html += '<p class="empty" style="margin-top:8px">Reglas de esta corrida: no recomprar una moneda en las 24 h siguientes a que toque su stop; no recomprar más de 15% arriba de su última venta; solo 1 posición abierta mientras la caída desde el máximo pase de 10% (si no, máx. 2).</p>';
+    const lpx = f3.lpExempt || {};
+    const lpxN = (lpx.open || 0) + (lpx.closed || 0);
+    if (lpxN > 0) {
+      html += '<p class="empty">LP exento (Meteora DAMM v2 / Raydium CLMM, métrica no aplica): ' + (lpx.open || 0) + ' abierta(s) · ' + (lpx.closed || 0) + ' cierres · ' + (lpx.wins || 0) + 'G/' + (lpx.losses || 0) + 'P';
+      if (lpx.closed) html += ' · ' + esc(signed(lpx.pnl));
+      html += '. Se miden aparte; PumpSwap y el resto siguen con veto de LP ≥90%.</p>';
+    } else {
+      html += '<p class="empty">En papel: el veto de LP ≥90% no se aplica en Meteora DAMM v2 ni Raydium CLMM (se etiquetan lpExempt y se miden aparte). PumpSwap y el resto siguen igual.</p>';
+    }
     html += '</section>';
 
     html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · FONDO 300</div>';
@@ -336,7 +345,8 @@
     if (!fopens.length) html += '<p class="empty">Ninguna. El fondo espera una señal de E o del Radar.</p>';
     else {
       for (const o of fopens) {
-        html += '<div class="line"><span><span class="tag">' + esc(o.model || o.sleeve || "") + '</span>' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(o.symbol) + '</span>';
+        const oExempt = Array.isArray(o.tags) && o.tags.indexOf("lpExempt") >= 0;
+        html += '<div class="line"><span><span class="tag">' + esc(o.model || o.sleeve || "") + '</span>' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(o.symbol) + (oExempt ? '<span class="tag">LP exento</span>' : '') + '</span>';
         html += '<span class="' + tone(o.pnl) + '">' + esc(signed(o.pnl)) + ' (' + esc(pct(o.pnlPct, 1)) + ')</span></div>';
       }
     }
@@ -348,7 +358,8 @@
     else {
       for (const tr of ftrades) {
         const short = (f3.models || []).find((x) => x.id === tr.modelId);
-        html += '<div class="line"><span><span class="tag">' + esc((short && short.short) || tr.modelId || "") + '</span>' + esc(tr.symbol);
+        const trExempt = (Array.isArray(tr.tags) && tr.tags.indexOf("lpExempt") >= 0) || (typeof tr.reason === "string" && /\btag lpExempt\b/.test(tr.reason));
+        html += '<div class="line"><span><span class="tag">' + esc((short && short.short) || tr.modelId || "") + '</span>' + esc(tr.symbol) + (trExempt ? '<span class="tag">LP exento</span>' : '');
         html += (tr.rMultiple != null ? ' <span class="muted">' + (tr.rMultiple >= 0 ? "+" : "") + Number(tr.rMultiple).toFixed(2) + 'R</span>' : '');
         html += (tr.closedAt ? ' <span class="muted">' + esc(dayTime(tr.closedAt)) + '</span>' : '');
         if (tr.reason) html += ' <span class="muted">· ' + esc(tr.reason) + '</span>';
