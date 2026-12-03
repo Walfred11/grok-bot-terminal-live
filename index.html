@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#070b09" />
-  <meta name="description" content="Fondo 300 del Grok Bot Terminal en modo papel (300 MXN, un solo portafolio). Enlace estable." />
+  <meta name="description" content="Fondo 300 del Grok Bot Terminal en modo papel (capital aportado visible en el marcador). Enlace estable." />
   <title>Grok Bot Terminal · Fondo 300</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -139,7 +139,7 @@
     <div id="banner" class="banner" hidden></div>
     <div id="app"><p class="empty">Cargando el Fondo 300…</p></div>
     <footer>
-      Vista estable de solo lectura, modo papel. Un solo fondo (300 MXN). No es una recomendación de inversión.
+      Vista estable de solo lectura, modo papel. Un solo fondo (el capital aportado se muestra en el marcador). No es una recomendación de inversión.
       Se actualiza sola cada ~80 segundos. Los datos salen de un snapshot público, no del túnel de Cloudflare.
     </footer>
   </div>
@@ -270,6 +270,9 @@
     const opens = p.openPositions || [];
     const trades = data.closedTrades || [];
     const fx = f3.fxMxnPerUsd || 19.6598;
+    const capitalMxn = f3.capitalMxn != null ? f3.capitalMxn : (f3.startingMxn != null ? f3.startingMxn : 300);
+    const capitalUsd = f3.capitalUsd != null ? f3.capitalUsd : (f3.startingUsd != null ? f3.startingUsd : 15.26);
+    const contributedMxn = f3.contributedMxn != null ? f3.contributedMxn : 0;
     const eqMxn = f3.equityMxn != null ? f3.equityMxn : (f3.equity != null ? Math.round(f3.equity * fx * 100) / 100 : 300);
     const cashMxn = f3.cashMxn != null ? f3.cashMxn : (f3.cash != null ? Math.round(f3.cash * fx * 100) / 100 : 300);
     const pnlMxn = f3.pnlMxn != null ? f3.pnlMxn : (f3.pnl != null ? Math.round(f3.pnl * fx * 100) / 100 : 0);
@@ -280,12 +283,14 @@
 
     let html = "";
     html += '<section class="panel">';
-    html += '<div class="label">FONDO 300 · UN SOLO PORTAFOLIO · 300 MXN · SOLO PAPEL</div>';
+    html += '<div class="label">FONDO 300 · UN SOLO PORTAFOLIO · ' + esc(moneyMxn(capitalMxn)) + ' APORTADOS · SOLO PAPEL</div>';
     if (f3.id) {
       html += '<div class="equity ' + tone(f3.pnl) + '">' + esc(moneyMxn(eqMxn)) + '</div>';
       html += '<div class="sub"><span class="muted">' + esc(money(f3.equity)) + ' USD</span> · ';
-      html += '<span class="' + tone(f3.pnl) + '">' + esc(signedMxn(pnlMxn)) + ' / ' + esc(signed(f3.pnl)) + ' (' + esc(pct(f3.returnPct, 2)) + ')</span></div>';
+      html += '<span class="' + tone(f3.pnl) + '">' + esc(signedMxn(pnlMxn)) + ' / ' + esc(signed(f3.pnl)) + ' (' + esc(pct(f3.returnPct, 2)) + ') vs capital aportado</span></div>';
       html += '<div class="row">';
+      html += '<span>Capital inicial ' + esc(moneyMxn(f3.startingMxn || 300)) + (contributedMxn ? ' · aportaciones +' + esc(moneyMxn(contributedMxn)) : '') + ' · capital aportado ' + esc(moneyMxn(capitalMxn)) + ' / ' + esc(money(capitalUsd)) + '</span>';
+      html += '</div><div class="row">';
       html += '<span>Hoy <span class="' + tone(f3.todayPnl) + '">' + esc(signedMxn(todayMxn)) + '</span></span>';
       html += '<span>Efectivo ' + esc(moneyMxn(cashMxn)) + ' · ' + esc(money(f3.cash)) + '</span>';
       html += '<span>' + esc(f3.status || "") + '</span>';
@@ -320,7 +325,7 @@
 
     html += '<section class="panel"><div class="label">CURVA DEL FONDO 300</div>';
     html += '<svg class="curve" id="curve300" preserveAspectRatio="none"></svg>';
-    html += '<div id="chartcap"><span>línea punteada = ' + esc(money(f3.startingUsd || 15.26)) + ' / 300 MXN</span></div></section>';
+    html += '<div id="chartcap"><span>línea punteada = ' + esc(money(capitalUsd)) + ' / ' + esc(moneyMxn(capitalMxn)) + ' aportados</span></div></section>';
 
     html += '<section class="panel"><div class="label">LÍMITES DE RIESGO</div><div class="row">';
     html += '<span>Tope diario −' + (rk3.dailyLossLimitPct || 10) + '% · hoy ' + esc(signed(rk3.todayPnl)) + (rk3.dailyHalted ? ' · frenado' : '') + '</span>';
@@ -484,7 +489,7 @@
     html += '</section></details>';
 
     $("app").innerHTML = html;
-    if ($("curve300")) drawCurve($("curve300"), f3.curve || [], f3.startingUsd || 15.26);
+    if ($("curve300")) drawCurve($("curve300"), f3.curve || [], capitalUsd);
     if ($("curve")) drawCurve($("curve"), data.curve || [], p.startingBalance || 840);
 
     const pub = data.publishedAt || data.sourceUpdatedAt;
