@@ -3,144 +3,207 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#070b09" />
-  <meta name="description" content="Fondo 300 del Grok Bot Terminal en modo papel (capital aportado visible en el marcador). Enlace estable." />
-  <title>Grok Bot Terminal · Fondo 300</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0a0e13" />
+  <meta name="description" content="Fondo 300 del Grok Bot Terminal (Corrida 2, solo papel): resultados, modelos, régimen, ruta a dinero real y equipo. Enlace estable." />
+  <title>Grok Bot Terminal · Fondo 300 · Corrida 2</title>
   <style>
     :root {
-      --bg: #070b09;
-      --fg: #d7ffe8;
-      --muted: #7ea88c;
-      --phosphor: #3dff8a;
-      --loss: #ff5d5d;
-      --amber: #ffcc66;
-      --border: #1c3a2c;
-      --panel: rgba(8, 16, 12, 0.92);
-      --term: "Share Tech Mono", ui-monospace, monospace;
-      --pixel: "VT323", "Share Tech Mono", monospace;
+      --bg: #0a0e13;
+      --panel: #10161e;
+      --panel2: #141c26;
+      --line: #212c3a;
+      --fg: #e4ebf3;
+      --muted: #8798ab;
+      --dim: #5d6c7e;
+      --up: #3ddc84;
+      --down: #ff5d6c;
+      --amber: #f5b942;
+      --blue: #5aa9ff;
+      --violet: #a78bfa;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
-    body {
-      font-family: var(--term);
-      min-height: 100vh;
-      min-height: 100dvh;
-      background-image:
-        linear-gradient(rgba(61, 255, 138, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(61, 255, 138, 0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    body::before {
-      content: "";
-      pointer-events: none;
-      position: fixed; inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(0,0,0,0.07) 0px,
-        rgba(0,0,0,0.07) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      z-index: 40;
-    }
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 48px;
-    }
-    header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .kicker { font-size: 10px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
-    h1 { margin: 2px 0 0; font-size: 13px; letter-spacing: 0.16em; font-weight: 400; color: var(--phosphor); }
-    .clock { font-family: var(--pixel); font-size: 28px; line-height: 1; color: var(--phosphor); text-shadow: 0 0 12px rgba(61,255,138,0.35); text-align: right; }
-    .status { display: flex; align-items: center; gap: 6px; justify-content: flex-end; font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
-    .led { width: 8px; height: 8px; border-radius: 99px; background: #245c38; display: inline-block; }
-    .led.on { background: var(--phosphor); box-shadow: 0 0 8px var(--phosphor); animation: blink 1.4s steps(1) infinite; }
+    body { font-family: var(--sans); font-size: 14px; line-height: 1.45; min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 14px 56px; }
+    .mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .up { color: var(--up); } .down { color: var(--down); } .amber { color: var(--amber); } .blue { color: var(--blue); }
+    .muted { color: var(--muted); } .dim { color: var(--dim); }
+
+    /* top bar */
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand .logo { font-family: var(--mono); color: var(--up); font-size: 13px; letter-spacing: .12em; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: .01em; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); white-space: nowrap; }
+    .badge.paper { color: var(--amber); border-color: rgba(245,185,66,.45); background: rgba(245,185,66,.07); }
+    .badge.ok { color: var(--up); border-color: rgba(61,220,132,.4); background: rgba(61,220,132,.07); }
+    .badge.warn { color: var(--amber); border-color: rgba(245,185,66,.45); background: rgba(245,185,66,.07); }
+    .badge.bad { color: var(--down); border-color: rgba(255,93,108,.5); background: rgba(255,93,108,.08); }
+    .badge.info { color: var(--blue); border-color: rgba(90,169,255,.4); background: rgba(90,169,255,.07); }
+    .badge.off { color: var(--dim); }
+    .badge.prop { color: var(--violet); border-color: rgba(167,139,250,.45); background: rgba(167,139,250,.08); }
+    .live { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .clock { font-family: var(--mono); font-size: 16px; color: var(--fg); }
+    .led { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex: none; }
+    .led.on { background: var(--up); box-shadow: 0 0 8px var(--up); }
     .led.warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-    .led.off { background: var(--loss); box-shadow: 0 0 8px var(--loss); }
-    @keyframes blink { 50% { opacity: 0.35; } }
-    .banner {
-      border: 1px solid var(--border);
-      background: #1a1208;
-      color: var(--amber);
-      font-size: 12px;
-      padding: 8px 10px;
-      margin-bottom: 12px;
+    .led.off { background: var(--down); box-shadow: 0 0 8px var(--down); }
+    .banner { border: 1px solid rgba(245,185,66,.4); background: rgba(245,185,66,.07); color: var(--amber); font-size: 13px; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+    .banner.err { border-color: rgba(255,93,108,.5); background: rgba(255,93,108,.08); color: var(--down); }
+
+    /* nav */
+    nav.jump { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; position: sticky; top: 0; z-index: 5; background: linear-gradient(var(--bg) 80%, rgba(10,14,19,0)); padding-top: 4px; }
+    nav.jump::-webkit-scrollbar { display: none; }
+    nav.jump a { flex: none; font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; background: var(--panel); }
+    nav.jump a:hover { color: var(--fg); border-color: var(--dim); }
+
+    /* cards */
+    section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 14px; scroll-margin-top: 48px; }
+    .card > h2 { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card > h2 .no { font-family: var(--mono); color: var(--up); letter-spacing: 0; }
+    .sub { font-size: 12.5px; color: var(--muted); }
+    .grid { display: grid; gap: 12px; }
+    .g2 { grid-template-columns: 1fr; } .g2m { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: 1fr; } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (min-width: 760px) { .g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .tile { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+    .tile .k { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .tile .v { font-family: var(--mono); font-size: 22px; line-height: 1.15; margin-top: 4px; font-weight: 600; }
+    .tile .s { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .hero { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 860px) { .hero { grid-template-columns: 1.05fr 1fr; } }
+    .eq { font-family: var(--mono); font-weight: 650; font-size: clamp(34px, 9vw, 56px); line-height: 1; letter-spacing: -.02em; margin: 6px 0 4px; }
+    .eq small { font-size: .38em; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 6px; }
+    .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+    .kv dt { color: var(--muted); } .kv dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    svg.curve { width: 100%; height: 120px; display: block; border: 1px solid var(--line); border-radius: 6px; background: #0b1017; }
+    .capt { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--dim); margin-top: 4px; }
+
+    /* bars */
+    .bar { height: 8px; background: #0b1017; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; position: relative; }
+    .bar > i { display: block; height: 100%; background: var(--up); border-radius: 99px; }
+    .bar.amber > i { background: var(--amber); } .bar.red > i { background: var(--down); } .bar.blue > i { background: var(--blue); } .bar.grey > i { background: var(--dim); }
+    .bar .mark { position: absolute; top: -1px; bottom: -1px; width: 2px; background: var(--fg); opacity: .55; }
+    .bar.big { height: 12px; }
+
+    /* tables */
+    .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 7px 8px; border-bottom: 1px solid rgba(33,44,58,.7); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    td.r, th.r { text-align: right; }
+    .tag { font-family: var(--mono); font-size: 10.5px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; color: var(--muted); margin-right: 5px; white-space: nowrap; }
+    .tag.sh { color: var(--down); border-color: rgba(255,93,108,.45); } .tag.lg { color: var(--up); border-color: rgba(61,220,132,.4); }
+    .chip { font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; display: inline-block; }
+    .chip.ok { color: var(--up); border-color: rgba(61,220,132,.45); background: rgba(61,220,132,.08); }
+    .chip.warn { color: var(--amber); border-color: rgba(245,185,66,.5); background: rgba(245,185,66,.08); }
+    .chip.bad { color: var(--down); border-color: rgba(255,93,108,.5); background: rgba(255,93,108,.08); }
+    .chip.off { color: var(--dim); } .chip.info { color: var(--blue); border-color: rgba(90,169,255,.4); }
+    .empty { color: var(--muted); font-size: 13px; margin: 0; }
+    .note { font-size: 12px; color: var(--dim); margin: 8px 0 0; }
+
+    /* models */
+    .model { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+    .model.vetoed { border-color: rgba(255,93,108,.35); }
+    .model h3 { margin: 0 0 8px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .model .reason { font-size: 12px; color: var(--muted); margin: 8px 0 0; border-left: 2px solid var(--line); padding-left: 8px; }
+    .mini { width: 100%; font-size: 12px; margin-top: 6px; }
+    .mini th, .mini td { padding: 4px 6px; }
+
+    /* regime */
+    .gauge { position: relative; height: 34px; margin: 10px 0 6px; }
+    .gauge .track { position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: #0b1017; border: 1px solid var(--line); border-radius: 99px; }
+    .gauge .pin { position: absolute; top: 4px; width: 2px; height: 26px; background: var(--fg); }
+    .gauge .pin.btc { background: var(--down); }
+    .gauge .lbl { position: absolute; top: -2px; font-size: 10px; font-family: var(--mono); color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+    .ev { display: grid; grid-template-columns: 78px 1fr auto; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .ev:first-child { border-top: 0; }
+    .ev .when { font-family: var(--mono); color: var(--amber); font-size: 12px; }
+    @media (max-width: 520px) { .ev { grid-template-columns: 1fr; } }
+
+    /* path to real */
+    .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(255,93,108,.5); background: rgba(255,93,108,.08); margin-bottom: 12px; }
+    .verdict.pass { border-color: rgba(61,220,132,.5); background: rgba(61,220,132,.08); }
+    .verdict .big { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--down); letter-spacing: .04em; }
+    .verdict.pass .big { color: var(--up); }
+    .crit { display: grid; grid-template-columns: minmax(150px, 1.15fr) minmax(90px, .8fr) minmax(170px, 1.2fr) minmax(190px, 1.3fr); gap: 8px 14px; padding: 10px 0; border-top: 1px solid var(--line); align-items: center; }
+    .crit.head { border-top: 0; padding: 0 0 6px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .crit .nm { font-weight: 550; }
+    .crit .cell { min-width: 0; }
+    .crit .cell .line { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .crit .cell .line b { font-weight: 500; font-family: var(--mono); }
+    .crit .na { color: var(--dim); font-size: 12px; }
+    @media (max-width: 760px) {
+      .crit.head { display: none; }
+      .crit { grid-template-columns: 1fr 1fr; }
+      .crit .nm { grid-column: 1 / -1; }
+      .crit .cell.cur::before { content: "Actual"; }
+      .crit .cell.prp::before { content: "Propuesto A04"; }
+      .crit .cell.cur, .crit .cell.prp { grid-column: 1 / -1; }
+      .crit .cell::before { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
+      .crit .cell.val::before { content: "Hoy"; }
     }
-    .banner.err { background: #1a0a0a; color: var(--loss); border-color: #6d3030; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 0 24px rgba(61,255,138,0.04);
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .label { font-size: 10px; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
-    .equity { font-family: var(--pixel); font-size: clamp(52px, 16vw, 88px); line-height: 0.9; text-shadow: 0 0 12px rgba(61,255,138,0.35); margin: 4px 0 6px; }
-    .up { color: var(--phosphor); }
-    .down { color: var(--loss); }
-    .flat { color: var(--fg); }
-    .sub { font-size: 13px; margin-top: 2px; }
-    .muted { color: var(--muted); }
-    .row { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
-    @media (min-width: 520px) { .grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-    .box { border: 1px solid var(--border); padding: 8px; min-width: 0; }
-    .box .v { font-family: var(--pixel); font-size: 28px; line-height: 1; margin-top: 4px; text-shadow: 0 0 10px rgba(61,255,138,0.25); }
-    svg.curve { width: 100%; height: 112px; display: block; border: 1px solid var(--border); background: #050806; }
-    .contrib { border: 1px solid var(--border); padding: 8px; margin-bottom: 8px; font-size: 12px; }
-    .contrib:last-child { margin-bottom: 0; }
-    .contrib .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-    .contrib .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bar { display: grid; grid-template-columns: 1fr 1fr; height: 6px; margin: 6px 0 4px; }
-    .bar .neg { display: flex; justify-content: flex-end; background: rgba(255,93,93,0.06); }
-    .bar .pos { background: rgba(61,255,138,0.06); }
-    .bar i { display: block; height: 100%; }
-    .bar .neg i { background: var(--loss); }
-    .bar .pos i { background: var(--phosphor); }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 10px; color: var(--muted); }
-    .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-top: 1px solid var(--border); padding: 7px 0; font-size: 13px; }
-    .line:first-of-type { border-top: 0; }
-    .tag { border: 1px solid var(--border); padding: 1px 5px; font-size: 10px; color: var(--muted); margin-right: 6px; letter-spacing: 0.08em; }
-    .full { display: block; text-align: center; border: 1px solid var(--phosphor); color: var(--phosphor); text-decoration: none; padding: 12px 10px; letter-spacing: 0.14em; font-size: 12px; margin-top: 4px; }
-    .full:hover { background: #143222; }
-    .full.off { border-color: var(--border); color: var(--muted); pointer-events: none; }
-    footer { font-size: 11px; color: var(--muted); line-height: 1.5; padding: 4px 2px 0; }
-    a { color: var(--phosphor); }
-    .empty { font-size: 12px; color: var(--muted); }
-    #chartcap { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
-      details.archive { margin-top: 20px; border: 1px solid var(--border); padding: 10px; background: var(--panel); }
-    details.archive > summary { cursor: pointer; color: var(--muted); letter-spacing: 0.16em; font-size: 10px; text-transform: uppercase; }
+
+    /* team */
+    .agent { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+    .agent .n { font-weight: 600; font-size: 13.5px; }
+    .agent .role { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+    .agent .file { font-family: var(--mono); font-size: 11.5px; color: var(--fg); word-break: break-all; }
+    .vrow { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+    .vrow:first-of-type { border-top: 0; }
+    .cad { display: grid; gap: 8px; }
+    .cad > div { display: grid; grid-template-columns: 100px 1fr; gap: 4px 10px; font-size: 13px; }
+    .cad b { font-family: var(--mono); color: var(--up); font-weight: 600; }
+    @media (max-width: 520px) { .cad > div { grid-template-columns: 1fr; } }
+
+    /* misc */
+    .clog { padding: 10px 0; border-top: 1px solid var(--line); }
+    .clog:first-of-type { border-top: 0; padding-top: 0; }
+    .clog .h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .clog .d { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .clog .rb { font-size: 12px; color: var(--dim); margin-top: 3px; }
+    details.archive { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--panel); }
+    details.archive > summary { cursor: pointer; color: var(--muted); letter-spacing: .12em; font-size: 11px; text-transform: uppercase; }
     details.archive[open] > summary { margin-bottom: 12px; }
-  .tag.sh{color:#ff5c7a;border-color:#ff5c7a}
-  .tag.lg{color:#3dff8a;border-color:#3dff8a}
-  .tw{overflow-x:auto}
-  table.pt{width:100%;border-collapse:collapse;font-size:11px;min-width:420px}
-  table.pt th{font-weight:normal;opacity:.6;text-align:left;padding:3px 4px}
-  table.pt td{border-top:1px solid rgba(61,255,138,.15);padding:3px 4px}
-</style>
+    details.archive .panel { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+    details.archive .label { font-size: 10.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+    details.archive .equity { font-family: var(--mono); font-size: 34px; margin: 4px 0; }
+    details.archive .line { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 6px 0; font-size: 13px; }
+    details.archive .row { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    details.archive .contrib { border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
+    details.archive .contrib .top { display: flex; justify-content: space-between; gap: 8px; padding: 0; }
+    details.archive .bar2 { display: grid; grid-template-columns: 1fr 1fr; height: 6px; margin: 6px 0 4px; }
+    details.archive .bar2 .neg { display: flex; justify-content: flex-end; background: rgba(255,93,108,.08); } details.archive .bar2 .pos { background: rgba(61,220,132,.08); }
+    details.archive .bar2 i { display: block; height: 100%; } details.archive .bar2 .neg i { background: var(--down); } details.archive .bar2 .pos i { background: var(--up); }
+    details.archive .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: var(--muted); }
+    details.archive .empty { color: var(--muted); }
+    a { color: var(--blue); }
+    a.full { display: block; text-align: center; border: 1px solid var(--line); border-radius: 6px; color: var(--blue); text-decoration: none; padding: 11px 10px; font-size: 12px; letter-spacing: .1em; margin: 14px 0 0; }
+    a.full.off { color: var(--dim); pointer-events: none; }
+    footer { font-size: 11.5px; color: var(--dim); line-height: 1.55; padding: 14px 2px 0; }
+    @media (max-width: 520px) { .wrap { padding: 10px 10px 48px; } section.card { padding: 12px; } .brand h1 { font-size: 16px; } }
+  </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div>
-        <div class="kicker">Grok Bot Terminal · papel</div>
-        <h1>FONDO 300</h1>
+    <div class="top">
+      <div class="brand">
+        <span class="logo">GBT&gt;_</span>
+        <h1>Fondo 300</h1>
+        <span class="badge paper">Corrida 2 · Papel</span>
       </div>
-      <div>
-        <div class="clock" id="clock">--:--:--</div>
-        <div class="status"><span class="led" id="led"></span><span id="fresh">cargando…</span></div>
-      </div>
-    </header>
+      <div class="live"><span class="led" id="led"></span><span id="fresh">cargando…</span><span class="clock" id="clock">--:--:--</span></div>
+    </div>
     <div id="banner" class="banner" hidden></div>
-    <div id="app"><p class="empty">Cargando el Fondo 300…</p></div>
+    <nav class="jump" id="jump">
+      <a href="#s1">1 Fondo</a><a href="#s2">2 Posición</a><a href="#s3">3 Modelos</a><a href="#s4">4 Régimen</a><a href="#s5">5 Dinero real</a><a href="#s6">6 Equipo</a><a href="#s7">7 Hipótesis</a><a href="#s8">8 Cierres</a><a href="#s9">9 Cambios</a>
+    </nav>
+    <main id="app"><p class="empty">Cargando el Fondo 300…</p></main>
     <footer>
-      Vista estable de solo lectura, modo papel. Un solo fondo (el capital aportado se muestra en el marcador). No es una recomendación de inversión.
-      Se actualiza sola cada ~80 segundos. Los datos salen de un snapshot público, no del túnel de Cloudflare.
+      Vista estable de solo lectura, modo papel: no opera, no guarda llaves y no acepta órdenes. No es una recomendación de inversión.
+      Se actualiza sola cada ~80 segundos desde un snapshot público (no depende del túnel). Si un dato no está disponible se muestra «n/d».
     </footer>
   </div>
   <script>
@@ -148,68 +211,46 @@
   const GIST_USER = "Walfred11";
   const POLL_MS = 80000;
   const TZ = "America/Mexico_City";
-  const CACHE_KEY = "gbt-snapshot-v1";
-
+  const CACHE_KEY = "gbt-snapshot-v2";
+  const ND = "n/d";
   const $ = (id) => document.getElementById(id);
 
+  /* ---------- formato ---------- */
+  const isNum = (n) => typeof n === "number" && Number.isFinite(n);
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c])); }
+  function nd(v) { return v == null || v === "" ? '<span class="dim">' + ND + '</span>' : esc(v); }
+  function fx(n, d = 2) { return isNum(n) ? n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : null; }
+  function usd(n, d = 2) { const s = fx(Math.abs(n), d); return s == null ? ND : (n < 0 ? "-" : "") + "$" + s; }
+  function susd(n, d = 2) { const s = fx(Math.abs(n), d); return s == null ? ND : (n > 0.0049 ? "+" : n < -0.0049 ? "-" : "") + "$" + s; }
+  function mxn(n, d = 2) { if (!isNum(n)) return ND; return (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d }) + " MXN"; }
+  function smxn(n, d = 2) { if (!isNum(n)) return ND; return (n > 0.0049 ? "+" : n < -0.0049 ? "-" : "") + Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d }) + " MXN"; }
+  function pct(n, d = 2, sign = true) { return isNum(n) ? (sign && n > 0 ? "+" : "") + n.toFixed(d) + "%" : ND; }
+  function rr(n, d = 2) { return isNum(n) ? (n >= 0 ? "+" : "") + n.toFixed(d) + "R" : ND; }
+  function tone(n) { return !isNum(n) ? "" : n > 0.005 ? "up" : n < -0.005 ? "down" : ""; }
+  function cdmxParts(ts) {
+    const parts = new Intl.DateTimeFormat("es-MX", { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ts));
+    const o = {}; for (const p of parts) o[p.type] = p.value.replace(".", ""); return o;
+  }
+  function dayTime(ts) { if (!isNum(ts)) return ND; const o = cdmxParts(ts); return o.day + " " + o.month + " " + o.hour + ":" + o.minute; }
+  function dayOnly(ts) { if (!isNum(ts)) return ND; const o = cdmxParts(ts); return o.day + " " + o.month; }
   function clock(ts = Date.now(), withSec = true) {
-    return new Intl.DateTimeFormat("es-MX", {
-      timeZone: TZ,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: withSec ? "2-digit" : undefined,
-      hourCycle: "h23",
-    }).format(new Date(ts));
+    return new Intl.DateTimeFormat("es-MX", { timeZone: TZ, hour: "2-digit", minute: "2-digit", second: withSec ? "2-digit" : undefined, hourCycle: "h23" }).format(new Date(ts));
   }
-  function dayTime(ts) {
-    return new Intl.DateTimeFormat("es-MX", {
-      timeZone: TZ,
-      day: "2-digit",
-      month: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-    }).format(new Date(ts));
+  function ymdLabel(ymd) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || ""); if (!m) return ymd || ND;
+    return new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", weekday: "short", day: "2-digit", month: "short" }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12))).replace(/\./g, "");
   }
-  function money(n, digits = 2) {
-    if (n == null || !Number.isFinite(n)) return "—";
-    const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-    return (n < 0 ? "-" : "") + "$" + abs;
+  function bar(p, cls = "", marks = []) {
+    const w = isNum(p) ? Math.max(0, Math.min(1, p)) * 100 : 0;
+    return '<div class="bar ' + cls + '"><i style="width:' + w.toFixed(1) + '%"></i>' + marks.map((m) => '<span class="mark" style="left:' + (m * 100).toFixed(1) + '%"></span>').join("") + '</div>';
   }
-  function signed(n) {
-    if (n == null || !Number.isFinite(n)) return "—";
-    const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return (n > 0 ? "+" : n < 0 ? "-" : "") + "$" + abs;
+  function safeSection(name, fn) {
+    try { return fn(); } catch (e) { return '<section class="card"><h2>' + esc(name) + '</h2><p class="empty">' + ND + ' (no se pudo dibujar esta sección)</p></section>'; }
   }
-  function pct(n, digits = 2) {
-    if (n == null || !Number.isFinite(n)) return "—";
-    return (n > 0 ? "+" : "") + n.toFixed(digits) + "%";
-  }
-  function tone(n) {
-    if (n > 0.005) return "up";
-    if (n < -0.005) return "down";
-    return "flat";
-  }
-  function esc(s) {
-    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-  }
-  function share(n) { return ((n || 0) * 100).toFixed(1) + "%"; }
-
-  function moneyMxn(n, digits = 2) {
-    if (n == null || !Number.isFinite(n)) return "—";
-    const abs = Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-    return (n < 0 ? "-" : "") + abs + " MXN";
-  }
-  function signedMxn(n) {
-    if (n == null || !Number.isFinite(n)) return "—";
-    const abs = Math.abs(n).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return (n > 0 ? "+" : n < 0 ? "-" : "") + abs + " MXN";
-  }
-  function evs(x) { return x == null || !Number.isFinite(x) ? "—" : (x >= 0 ? "+" : "") + Number(x).toFixed(3) + "R"; }
-
-
   function tickClock() { $("clock").textContent = clock(); }
 
+  /* ---------- carga ---------- */
+  function rawUrl() { return "https://gist.githubusercontent.com/" + GIST_USER + "/" + GIST_ID + "/raw/snapshot.json"; }
   async function loadSnapshot() {
     const apiUrl = "https://api.github.com/gists/" + GIST_ID + "?ts=" + Date.now();
     try {
@@ -221,27 +262,22 @@
       if (!file) throw new Error("sin snapshot.json");
       if (file.truncated || !file.content) {
         const raw = file.raw_url || rawUrl();
-        const rr = await fetch(raw + (raw.includes("?") ? "&" : "?") + "ts=" + Date.now(), { cache: "no-store" });
-        if (!rr.ok) throw new Error("raw " + rr.status);
-        return await rr.json();
+        const rr2 = await fetch(raw + (raw.includes("?") ? "&" : "?") + "ts=" + Date.now(), { cache: "no-store" });
+        if (!rr2.ok) throw new Error("raw " + rr2.status);
+        return await rr2.json();
       }
       return JSON.parse(file.content);
     } catch (e) {
-      const rr = await fetch(rawUrl() + "?ts=" + Date.now(), { cache: "no-store" });
-      if (!rr.ok) throw e;
-      return await rr.json();
+      const r2 = await fetch(rawUrl() + "?ts=" + Date.now(), { cache: "no-store" });
+      if (!r2.ok) throw e;
+      return await r2.json();
     }
-  }
-  function rawUrl() {
-    return "https://gist.githubusercontent.com/" + GIST_USER + "/" + GIST_ID + "/raw/snapshot.json";
   }
 
   function drawCurve(svg, points, baseline) {
-    const w = 640, h = 112, pad = 6;
-    if (!points || points.length < 2) {
-      svg.innerHTML = "";
-      return;
-    }
+    const w = 640, h = 120, pad = 6;
+    if (!svg) return;
+    if (!points || points.length < 2) { svg.innerHTML = ""; return; }
     const ys = points.map((p) => p.equity);
     let min = Math.min(baseline, ...ys), max = Math.max(baseline, ...ys);
     if (max - min < 1) { max += 0.5; min -= 0.5; }
@@ -250,146 +286,291 @@
     const Y = (y) => pad + (1 - (y - min) / (max - min)) * (h - pad * 2);
     const d = points.map((p, i) => (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p.equity).toFixed(1)).join(" ");
     const last = points[points.length - 1].equity;
-    const color = last >= baseline ? "#3dff8a" : "#ff5d5d";
+    const color = last >= baseline ? "#3ddc84" : "#ff5d6c";
     const by = Y(baseline);
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-    svg.innerHTML =
-      '<line x1="0" y1="' + by.toFixed(1) + '" x2="' + w + '" y2="' + by.toFixed(1) + '" stroke="#1c3a2c" stroke-dasharray="4 4" stroke-width="1"/>' +
-      '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
+    svg.innerHTML = '<line x1="0" y1="' + by.toFixed(1) + '" x2="' + w + '" y2="' + by.toFixed(1) + '" stroke="#2b394b" stroke-dasharray="4 4" stroke-width="1"/><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2" vector-effect="non-scaling-stroke"/>';
   }
 
-  function render(data, stale) {
-    const f3 = data.fondo300 || {};
+  /* ---------- 1. Fondo 300 ---------- */
+  function secFondo(data, T, f3) {
+    const H = (T && T.encabezado) || {};
     const m3 = f3.metrics || {};
-    const rk3 = f3.risk || {};
+    const eqUsd = isNum(H.equityUsd) ? H.equityUsd : f3.equity;
+    const eqMxn = isNum(H.equityMxn) ? H.equityMxn : f3.equityMxn;
+    const capMxn = isNum(H.capitalMxn) ? H.capitalMxn : f3.capitalMxn;
+    const capUsd = isNum(H.capitalUsd) ? H.capitalUsd : f3.capitalUsd;
+    const pnlUsd = isNum(H.pnlUsd) ? H.pnlUsd : f3.pnl;
+    const pnlMxn = isNum(H.pnlMxn) ? H.pnlMxn : f3.pnlMxn;
+    const ret = isNum(H.retornoPct) ? H.retornoPct : f3.returnPct;
+    const hoyUsd = isNum(H.hoyUsd) ? H.hoyUsd : f3.todayPnl;
+    const hoyMxn = isNum(H.hoyMxn) ? H.hoyMxn : f3.todayPnlMxn;
+    const rk = f3.risk || {};
+    const dd = isNum(H.ddPct) ? H.ddPct : rk.drawdownPct;
+    const halt = isNum(H.haltPct) ? H.haltPct : (rk.killSwitchDdPct || 20);
+    const dist = isNum(H.distHaltPp) ? H.distHaltPp : (isNum(dd) ? halt - dd : null);
+    const tope = isNum(H.topeDiarioPct) ? H.topeDiarioPct : (rk.dailyLossLimitPct || 10);
+    const ddCls = !isNum(dd) ? "grey" : dd >= 15 ? "red" : dd >= 10 ? "amber" : "";
+    let h = '<section class="card" id="s1"><h2><span class="no">01</span> Fondo 300 · Corrida 2 · papel</h2><div class="hero"><div>';
+    if (!f3.id) {
+      h += '<p class="empty">Todavía no llega el snapshot del Fondo 300 (' + ND + '). Reintenta en un minuto.</p></div></div></section>';
+      return h;
+    }
+    h += '<div class="sub">Equity vs ' + esc(mxn(capMxn, 0)) + ' aportados (' + esc(usd(capUsd)) + ')</div>';
+    h += '<div class="eq ' + tone(pnlUsd) + '">' + esc(mxn(eqMxn)) + '<small>' + esc(usd(eqUsd)) + ' USD</small></div>';
+    h += '<div class="sub"><span class="' + tone(pnlUsd) + ' mono">' + esc(smxn(pnlMxn)) + ' · ' + esc(susd(pnlUsd)) + ' · ' + esc(pct(ret, 2)) + '</span> acumulado</div>';
+    h += '<div style="margin-top:10px"><svg class="curve" id="curve300" preserveAspectRatio="none"></svg><div class="capt"><span>línea punteada = capital aportado</span><span>' + esc(f3.status || "") + '</span></div></div>';
+    h += '</div><div class="grid g2m" style="align-content:start">';
+    h += '<div class="tile"><div class="k">P&L de hoy</div><div class="v ' + tone(hoyUsd) + '">' + esc(susd(hoyUsd)) + '</div><div class="s">' + esc(smxn(hoyMxn)) + (isNum(H.hoyPct) ? ' · ' + esc(pct(H.hoyPct, 2)) + ' del equity' : '') + '<br>tope diario −' + esc(tope) + '%' + (rk.dailyHalted ? ' · <span class="down">frenado</span>' : '') + '</div></div>';
+    h += '<div class="tile"><div class="k">Cierres</div><div class="v">' + esc(m3.closed ?? ND) + '</div><div class="s"><span class="up">' + esc(m3.wins ?? ND) + ' G</span> · <span class="down">' + esc(m3.losses ?? ND) + ' P</span> · acierto ' + (isNum(m3.winRate) ? Math.round(m3.winRate) + "%" : ND) + ' · PF ' + (isNum(m3.profitFactor) ? m3.profitFactor.toFixed(2) : ND) + '</div></div>';
+    h += '<div class="tile" style="grid-column:1/-1"><div class="k">Caída (drawdown) vs freno −' + esc(halt) + '%</div>';
+    h += '<div class="v ' + (ddCls === "red" ? "down" : ddCls === "amber" ? "amber" : "up") + '">' + (isNum(dd) ? "−" + dd.toFixed(1) + "%" : ND) + '</div>';
+    h += '<div style="margin:6px 0">' + bar(isNum(dd) ? dd / halt : null, ddCls, [0.5]) + '</div>';
+    h += '<div class="s">' + (isNum(dist) ? 'faltan <b class="mono">' + dist.toFixed(1) + ' pp</b> para el halt' : ND) + (isNum(H.colchonHaltUsd) ? ' · colchón <span class="mono">' + esc(usd(H.colchonHaltUsd)) + '</span> (halt en ' + esc(usd(H.equityHalt)) + ')' : '') + ' · marca = 10% (máx. 1 posición)' + (rk.killed ? ' · <span class="down">HALT ACTIVADO</span>' : '') + '</div></div>';
+    h += '</div></div>';
+
+    // bruto vs con costos
+    const C = H.costos;
+    h += '<div class="tile" style="margin-top:12px"><div class="k">P&L bruto vs con costos <span class="badge warn" style="margin-left:6px">' + esc(C ? C.etiqueta || "estimación" : "estimación") + '</span></div>';
+    if (C && isNum(C.pnlBruto)) {
+      h += '<div class="grid g3" style="margin-top:8px">';
+      h += '<div><div class="sub">Bruto (lo que registra el fondo)</div><div class="v mono ' + tone(C.pnlBruto) + '" style="font-size:20px;font-weight:600">' + esc(susd(C.pnlBruto)) + '</div><div class="sub">' + esc(smxn(C.pnlBruto * (f3.fxMxnPerUsd || H.fx || 19.6598))) + '</div></div>';
+      h += '<div><div class="sub">Con costos, escenario medio</div><div class="v mono ' + tone(C.pnlConCostosMedio) + '" style="font-size:20px;font-weight:600">' + esc(isNum(C.pnlConCostosMedio) ? susd(C.pnlConCostosMedio) : ND) + '</div><div class="sub">' + esc(isNum(C.pnlConCostosMedio) ? smxn(C.pnlConCostosMedio * (f3.fxMxnPerUsd || H.fx || 19.6598)) : ND) + '</div></div>';
+      h += '<div><div class="sub">Rango (conservador … pesimista)</div><div class="mono" style="font-size:15px;margin-top:4px">' + esc(isNum(C.pnlConCostosConservador) ? susd(C.pnlConCostosConservador) : ND) + ' … ' + esc(isNum(C.pnlConCostosPesimista) ? susd(C.pnlConCostosPesimista) : ND) + '</div><div class="sub">ajuste medio ' + esc(susd(C.ajusteMedio)) + '</div></div></div>';
+      h += '<p class="note">Estimación de ' + esc(C.fuente || "ejecucion-01.md") + (C.cierresCubiertos != null ? ' sobre ' + esc(C.cierresCubiertos) + ' cierres' : '') + '. El fondo todavía NO descuenta comisiones ni slippage: esperando la aprobación de Walfred para hacerlo. ' + (C.cierresCubiertos != null && isNum(m3.closed) && m3.closed !== C.cierresCubiertos ? '<span class="amber">Hay ' + (m3.closed - C.cierresCubiertos) + ' cierre(s) posterior(es) sin ajuste de costos.</span>' : '') + '</p>';
+    } else {
+      h += '<p class="empty" style="margin-top:6px">' + ND + ' · no se pudo leer la estimación de costos (ejecucion-01.md).</p>';
+    }
+    h += '</div>';
+    h += '<p class="note">Reglas de la corrida: sin recompra 24 h después de un stop (incluye stops del libro fuente); sin recompra >15% sobre la última venta; máx. 1 posición abierta si la caída pasa de 10% (si no, 2); tope diario −' + esc(tope) + '%; halt −' + esc(halt) + '%; piso de equity ' + esc(usd(isNum(H.pisoUsd) ? H.pisoUsd : rk.equityFloorUsd)) + '. Si el fondo se frena, no se reanuda sin aprobación de Walfred.</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ---------- 2. Posición abierta ---------- */
+  function secPosicion(T, f3) {
+    let h = '<section class="card" id="s2"><h2><span class="no">02</span> Posición abierta</h2>';
+    let list = T && Array.isArray(T.abierta) ? T.abierta : null;
+    if (!list) {
+      const fo = f3.openPositions || [];
+      if (!fo.length) return h + '<p class="empty">Ninguna. El fondo espera una señal del Radar.</p></section>';
+      list = fo.map((o) => ({ simbolo: o.symbol, modelo: o.modelId, lado: o.side, entrada: o.entryPrice, marca: o.mark, pnl: o.pnl, abierto: o.openedAt }));
+    }
+    if (!list.length) return h + '<p class="empty">Ninguna. El fondo espera una señal del Radar (régimen actual: ticket ×0.5 si BTC &lt; SMA200).</p></section>';
+    for (const o of list) {
+      const px = (v) => isNum(v) ? (Math.abs(v) >= 1000 ? fx(v, 2) : Math.abs(v) >= 1 ? fx(v, 3) : String(v)) : ND;
+      h += '<div style="margin-bottom:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:20px;font-weight:650">$' + esc(o.simbolo) + '</span><span class="tag ' + (o.lado === "short" ? "sh" : "lg") + '">' + (o.lado === "short" ? "CORTO" : "LARGO") + '</span>';
+      h += '<span class="tag">' + esc(o.modelo === "radar" ? "Radar" : (o.modelo || ND)) + '</span>' + (o.patron ? '<span class="tag">' + esc(o.patron) + '</span>' : '') + '<span class="sub">abierta ' + esc(dayTime(o.abierto)) + '</span></div>';
+      h += '<div class="grid g4">';
+      h += '<div class="tile"><div class="k">P&L abierto</div><div class="v ' + tone(o.pnl) + '">' + esc(isNum(o.pnl) ? susd(o.pnl) : ND) + '</div><div class="s">' + (isNum(o.rActual) ? esc(rr(o.rActual)) + ' sobre el riesgo' : ND) + '</div></div>';
+      h += '<div class="tile"><div class="k">Entrada → marca</div><div class="v" style="font-size:17px">' + esc(px(o.entrada)) + ' → ' + esc(px(o.marca)) + '</div><div class="s">tamaño ' + esc(isNum(o.tamanoUsd) ? usd(o.tamanoUsd) : ND) + '</div></div>';
+      h += '<div class="tile"><div class="k">Stop vigente</div><div class="v down" style="font-size:20px">' + esc(px(o.stop)) + '</div><div class="s">a ' + (isNum(o.distStopPct) ? o.distStopPct.toFixed(2) + '% de la marca' : ND) + '</div></div>';
+      h += '<div class="tile"><div class="k">R en riesgo</div><div class="v amber">' + esc(isNum(o.riesgoUsd) ? usd(o.riesgoUsd) : ND) + '</div><div class="s">' + (isNum(o.riesgoPctEquity) ? o.riesgoPctEquity.toFixed(2) + '% del equity' : ND) + ' · 1R</div></div>';
+      h += '</div><div class="row" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin-top:10px">';
+      h += '<span>Multiplicador de régimen <b class="mono ' + (isNum(o.multRegimen) && o.multRegimen < 1 ? "amber" : "up") + '">×' + (isNum(o.multRegimen) ? o.multRegimen : ND) + '</b></span>';
+      h += '<span>EV mezclado al entrar <b class="mono">' + esc(isNum(o.ev) ? rr(o.ev, 3) : ND) + '</b></span>';
+      h += '<span>peso del modelo <b class="mono">' + esc(isNum(o.peso) ? Math.round(o.peso * 100) + "%" : ND) + '</b></span></div></div>';
+    }
+    h += '<p class="note">«R en riesgo» = cantidad × |entrada del fondo − stop vigente|. El multiplicador es el del régimen actual (BTC vs SMA200).</p></section>';
+    return h;
+  }
+
+  /* ---------- 3. Modelos ---------- */
+  function scenRow(label, sc) {
+    const cell = (s) => s ? '<td class="r mono">' + esc(s.n ?? ND) + '</td><td class="r mono ' + tone(s.ev) + '">' + esc(isNum(s.ev) ? rr(s.ev, 3) : ND) + '</td><td class="r mono">' + esc(isNum(s.pf) ? s.pf.toFixed(3) : ND) + '</td>' : '<td class="r dim" colspan="3">' + ND + '</td>';
+    return '<tr><td>' + esc(label) + '</td>' + cell(sc && sc.official) + cell(sc && sc.conservative) + '</tr>';
+  }
+  function secModelos(T) {
+    let h = '<section class="card" id="s3"><h2><span class="no">03</span> Modelos · Radar y Comité E</h2>';
+    const ms = T && T.modelos;
+    if (!ms || !ms.length) return h + '<p class="empty">' + ND + '</p></section>';
+    h += '<div class="grid g2">';
+    for (const m of ms.slice().sort((a, b) => (b.id === "radar") - (a.id === "radar"))) {
+      const vet = m.estado === "vetado";
+      const chip = m.estado === "activo" ? '<span class="chip ok">ACTIVO</span>' : vet ? '<span class="chip bad">PAUSADO · VETADO</span>' : '<span class="chip warn">PAUSADO</span>';
+      h += '<div class="model' + (vet ? " vetoed" : "") + '"><h3>' + esc(m.nombre || m.short || m.id) + ' ' + chip + '</h3>';
+      h += '<div class="sub">Peso en el fondo</div><div style="display:flex;align-items:center;gap:10px;margin:4px 0 10px"><div style="flex:1">' + bar(m.peso, m.peso > 0 ? "" : "grey") + '</div><b class="mono">' + (isNum(m.peso) ? Math.round(m.peso * 100) + "%" : ND) + '</b></div>';
+      h += '<div class="grid g2m" style="gap:8px">';
+      h += '<div class="tile"><div class="k">EV mezclado</div><div class="v ' + tone(m.evMezclado) + '" style="font-size:19px">' + esc(isNum(m.evMezclado) ? rr(m.evMezclado, 3) : ND) + '</div><div class="s">prior ' + esc(isNum(m.priorEv) ? rr(m.priorEv, 3) : ND) + ' (n ' + esc(m.priorN ?? ND) + ')</div></div>';
+      h += '<div class="tile"><div class="k">EV con R verificable</div><div class="v ' + tone(m.evPapel) + '" style="font-size:19px">' + esc(isNum(m.evPapel) ? rr(m.evPapel, 2) : ND) + '</div><div class="s">n ' + esc(m.nR ?? ND) + ' / N ' + esc(m.nCierres ?? ND) + ' cierres · ' + esc(m.ganadas ?? ND) + ' ganadas</div></div></div>';
+      h += '<p class="note" style="margin-top:6px">P&L del modelo en el fondo: <b class="mono ' + tone(m.pnl) + '">' + esc(isNum(m.pnl) ? susd(m.pnl) : ND) + '</b>. «n» = cierres con R verificable; «N» = todos los cierres.</p>';
+      h += '<div class="sub" style="margin-top:10px">Backtest · oficial vs conservador</div>';
+      if (m.backtest) {
+        h += '<div class="tw"><table class="mini"><tr><th rowspan="2">Ventana</th><th colspan="3" class="r">Oficial</th><th colspan="3" class="r">Conservador</th></tr><tr><th class="r">op.</th><th class="r">EV</th><th class="r">PF</th><th class="r">op.</th><th class="r">EV</th><th class="r">PF</th></tr>';
+        h += scenRow("200 días", m.backtest.d200) + scenRow(isNum(m.backtest.dias5) ? "5 años (" + m.backtest.dias5.toLocaleString("en-US") + " d)" : "5 años", m.backtest.y5);
+        h += '</table></div><p class="note">El prior usa la ejecución conservadora, encogida hacia 0 (peso k=20).</p>';
+      } else {
+        h += '<p class="empty" style="margin-top:4px">' + ND + ' · sin backtest propio.' + (m.libroFuente ? ' Libro fuente: ' + esc(m.libroFuente.cierres ?? ND) + ' cierres, PF ' + esc(isNum(m.libroFuente.pf) ? m.libroFuente.pf.toFixed(2) : ND) + '.' : '') + '</p>';
+      }
+      if (m.motivo) h += '<p class="reason">' + esc(m.motivo) + '</p>';
+      h += '</div>';
+    }
+    h += '</div>';
+    const G = T && T.compuertas;
+    h += '<div class="sub" style="margin:16px 0 6px"><b>Compuertas por patrón del Radar</b> · abre si EV mezclado ≥ ' + esc(G && isNum(G.minEvR) ? "+" + G.minEvR.toFixed(2) + "R" : "+0.05R") + '</div>';
+    if (G && G.patrones && G.patrones.length) {
+      h += '<div class="tw"><table><tr><th>Patrón</th><th>Compuerta</th><th class="r">Prior (n)</th><th class="r">Papel n</th><th class="r">EV papel</th><th class="r">EV mezclado</th></tr>';
+      for (const p of G.patrones) {
+        h += '<tr><td>' + esc(p.etiqueta || p.patron || ND) + '<div class="dim mono" style="font-size:10.5px">' + esc(p.patron || "") + '</div></td>';
+        h += '<td>' + (p.abierta ? '<span class="chip ok">ABIERTA</span>' : '<span class="chip off">CERRADA</span>') + '</td>';
+        h += '<td class="r mono">' + esc(isNum(p.priorEv) ? rr(p.priorEv, 3) : ND) + ' <span class="dim">(' + esc(p.priorN ?? ND) + ')</span></td>';
+        h += '<td class="r mono">' + esc(p.n ?? ND) + '</td><td class="r mono ' + tone(p.evPapel) + '">' + esc(isNum(p.evPapel) ? rr(p.evPapel, 2) : ND) + '</td>';
+        h += '<td class="r mono ' + tone(p.evMezclado) + '">' + esc(isNum(p.evMezclado) ? rr(p.evMezclado, 3) : ND) + '</td></tr>';
+      }
+      h += '</table></div>';
+    } else h += '<p class="empty">' + ND + '</p>';
+    h += '<p class="note">Reactivar E solo con aprobación explícita de Walfred (el Comité E sigue pausado y vetado por el auditor).</p></section>';
+    return h;
+  }
+
+  /* ---------- 4. Régimen ---------- */
+  function secRegimen(T) {
+    let h = '<section class="card" id="s4"><h2><span class="no">04</span> Régimen y calendario de riesgo</h2>';
+    const R = T && T.regimen;
+    if (!R) return h + '<p class="empty">' + ND + '</p></section>';
+    const b = R.btc;
+    h += '<div class="grid g2"><div>';
+    if (b) {
+      const bear = b.estado === "bear" || (isNum(b.distPct) && b.distPct < 0);
+      h += '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px"><span class="chip ' + (bear ? "bad" : "ok") + '">' + (bear ? "BTC BAJO LA SMA200 · BAJISTA" : "BTC SOBRE LA SMA200") + '</span><span class="chip ' + (isNum(b.mult) && b.mult < 1 ? "warn" : "ok") + '">ticket ×' + esc(isNum(b.mult) ? b.mult : ND) + '</span></div>';
+      h += '<div class="grid g2m" style="gap:8px"><div class="tile"><div class="k">Último cierre diario' + (b.cierreDia ? ' (' + esc(b.cierreDia) + ')' : '') + '</div><div class="v" style="font-size:19px">' + esc(isNum(b.ultimoCierre) ? usd(b.ultimoCierre) : ND) + '</div></div>';
+      h += '<div class="tile"><div class="k">SMA200 (días cerrados)</div><div class="v" style="font-size:19px">' + esc(isNum(b.sma200) ? usd(b.sma200) : ND) + '</div></div></div>';
+      if (isNum(b.ultimoCierre) && isNum(b.sma200)) {
+        const hi = Math.max(b.ultimoCierre, b.sma200) * 1.05, lo = Math.min(b.ultimoCierre, b.sma200) * 0.9;
+        const pos = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1);
+        h += '<div class="gauge"><div class="track"></div><div class="pin btc" style="left:' + pos(b.ultimoCierre) + '%"></div><div class="lbl" style="left:' + pos(b.ultimoCierre) + '%;color:var(--down)">BTC</div><div class="pin" style="left:' + pos(b.sma200) + '%"></div><div class="lbl" style="left:' + pos(b.sma200) + '%;top:22px">SMA200</div></div>';
+      }
+      h += '<div class="sub">Distancia a la SMA200: <b class="mono ' + tone(b.distPct) + '">' + esc(pct(b.distPct, 1)) + '</b>. Multiplicador ×0.5 con histéresis 2/2.</div>';
+      h += '<p class="note">' + esc(b.nota || "Control de exposición, no ventaja.") + '</p>';
+    } else h += '<p class="empty">Régimen de BTC: ' + ND + '</p>';
+    h += '</div><div><div class="sub" style="margin-bottom:4px"><b>Próximos eventos de riesgo</b>' + (R.generado ? ' · generado ' + esc(R.generado) : '') + '</div>';
+    if (R.eventos && R.eventos.length) {
+      for (const e of R.eventos) {
+        const hot = /alto/i.test(e.impacto || "");
+        h += '<div class="ev"><div class="when">' + esc(ymdLabel(e.fecha)) + '</div><div>' + esc(e.evento) + '<div class="dim" style="font-size:11.5px">' + esc(e.hora || "") + (e.verificacion ? ' · ' + esc(e.verificacion) : '') + '</div></div><div><span class="chip ' + (hot ? "bad" : "warn") + '">' + esc(e.impacto || ND) + '</span></div></div>';
+      }
+    } else if (R.eventos) h += '<p class="empty">Sin eventos próximos en el calendario.</p>';
+    else h += '<p class="empty">' + ND + '</p>';
+    if (R.nota) h += '<p class="note">' + esc(R.nota) + '</p>';
+    h += '</div></div></section>';
+    return h;
+  }
+
+  /* ---------- 5. Ruta a dinero real ---------- */
+  function critCell(c, cls, propuesto) {
+    if (!c) return '<div class="cell ' + cls + '"><span class="na">no aplica</span></div>';
+    const p = c.progreso, ok = c.cumple;
+    const bc = ok === true ? "" : isNum(p) && p >= 0.7 ? "amber" : "red";
+    return '<div class="cell ' + cls + '"><div class="line"><span>' + (propuesto ? '<span class="badge prop" style="padding:1px 6px;font-size:9.5px;margin-right:5px">propuesto</span>' : '') + esc(c.umbral || ND) + '</span><b class="' + (ok === true ? "up" : ok === false ? "down" : "dim") + '">' + (ok === true ? "cumple" : ok === false ? "no cumple" : ND) + '</b></div>' + bar(p, bc) + '</div>';
+  }
+  function secReal(T) {
+    let h = '<section class="card" id="s5"><h2><span class="no">05</span> Ruta a dinero real</h2>';
+    const R = T && T.ruta;
+    if (!R) return h + '<p class="empty">' + ND + '</p></section>';
+    const pass = R.estado === "CUMPLE";
+    h += '<div class="verdict' + (pass ? " pass" : "") + '"><span class="big">' + (pass ? "CUMPLE" : "NO CUMPLE") + '</span><div class="sub" style="flex:1;min-width:200px">Criterios actuales: <b class="mono">' + esc(R.cumpleActual ? R.cumpleActual[0] + "/" + R.cumpleActual[1] : ND) + '</b> · criterios propuestos por A04: <b class="mono">' + esc(R.cumplePropuesto ? R.cumplePropuesto[0] + "/" + R.cumplePropuesto[1] : ND) + '</b>. Solo papel: pasar a dinero real requiere aprobación escrita de Walfred.</div></div>';
+    h += '<div class="crit head"><div>Criterio</div><div>Hoy</div><div>Actual</div><div>Propuesto A04</div></div>';
+    for (const c of R.criterios || []) {
+      h += '<div class="crit"><div class="nm cell">' + esc(c.nombre) + (c.nota ? '<div class="dim" style="font-size:11px;font-weight:400">' + esc(c.nota) + '</div>' : '') + '</div><div class="cell val mono">' + nd(c.valor) + '</div>' + critCell(c.actual, "cur", false) + critCell(c.propuesto, "prp", true) + '</div>';
+    }
+    h += '<p class="note">' + esc(R.nota || "") + ' Fuente: ' + esc(R.fuentePropuesta || ND) + ' (a04-01.md). Los criterios «propuesto» aún no están aprobados.</p></section>';
+    return h;
+  }
+
+  /* ---------- 6. Equipo ---------- */
+  function nextCadence() {
+    const now = new Date(Date.now() - 6 * 3600e3); // CDMX = UTC−6 (sin horario de verano)
+    const dow = now.getUTCDay(), mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+    const dn = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const standupToday = mins < 8 * 60;
+    const sd = standupToday ? dow : (dow + 1) % 7;
+    const mondayDays = ((1 - dow + 7) % 7) || (mins < 9 * 60 ? 0 : 7);
+    return {
+      standup: (standupToday ? "hoy" : "mañana") + " " + dn[sd] + " 8:00",
+      comite: mondayDays === 0 ? "hoy lunes 9:00" : mondayDays === 1 ? "mañana lunes 9:00" : "lunes 9:00 (en " + mondayDays + " d)",
+    };
+  }
+  function vclass(v) { return v === "VETADO" ? "bad" : v === "APROBADO CON CONDICIONES" ? "warn" : "ok"; }
+  function vlabel(v) { return v === "VETADO" ? "VETADO" : v === "APROBADO CON CONDICIONES" ? "CON CONDICIONES" : "APROBADO"; }
+  function secEquipo(T) {
+    let h = '<section class="card" id="s6"><h2><span class="no">06</span> Equipo · 7 agentes y auditorías</h2>';
+    const E = T && T.equipo;
+    if (!E) return h + '<p class="empty">' + ND + '</p></section>';
+    h += '<div class="grid g3">';
+    for (const a of E.agentes || []) {
+      h += '<div class="agent"><div class="n">' + esc(a.nombre) + '</div><div class="role">' + esc(a.rol) + '</div><div class="sub">Último entregable</div><div class="file">' + nd(a.archivo) + '</div><div class="sub">' + (a.fecha ? esc(dayTime(a.fecha)) + ' CDMX' : ND) + '</div></div>';
+    }
+    h += '</div><div class="grid g2" style="margin-top:14px"><div><div class="sub" style="margin-bottom:6px"><b>Últimos veredictos del auditor</b></div>';
+    const auds = (E.auditorias || []).filter((a) => a.veredictos && a.veredictos.length);
+    if (auds.length) {
+      for (const a of auds.slice(0, 3)) {
+        h += '<div class="sub mono" style="margin-top:8px;color:var(--fg)">' + esc(a.id.replace("auditoria-", "Auditoría ")) + ' <span class="dim">· ' + esc(dayTime(a.fecha)) + '</span></div>';
+        for (const v of a.veredictos) h += '<div class="vrow"><span>' + esc(v.objeto) + '</span><span class="chip ' + vclass(v.veredicto) + '">' + vlabel(v.veredicto) + '</span></div>';
+      }
+    } else h += '<p class="empty">' + ND + '</p>';
+    h += '</div><div><div class="sub" style="margin-bottom:6px"><b>Cadencia del equipo</b> (hora CDMX)</div><div class="cad">';
+    for (const c of E.cadencia || []) h += '<div><b>' + esc(c.cuando) + '</b><span>' + esc(c.que) + ' <span class="dim">→ ' + esc(c.salida) + '</span></span></div>';
+    const nx = nextCadence();
+    h += '</div><p class="note">Próximo standup: <b class="mono">' + esc(nx.standup) + '</b> · próximo comité: <b class="mono">' + esc(nx.comite) + '</b></p>';
+    h += '<p class="note">Último standup archivado: ' + nd(E.ultimoStandup) + ' · último comité: ' + nd(E.ultimoComite) + '</p></div></div></section>';
+    return h;
+  }
+
+  /* ---------- 7. Backlog ---------- */
+  function secBacklog(T) {
+    let h = '<section class="card" id="s7"><h2><span class="no">07</span> Backlog de hipótesis</h2>';
+    const B = T && T.backlog;
+    if (!B) return h + '<p class="empty">' + ND + '</p></section>';
+    if (!B.length) return h + '<p class="empty">Sin hipótesis registradas.</p></section>';
+    const cls = { descartada: "off", aprobada: "ok", espera: "warn", observacion: "info", abierta: "info" };
+    h += '<div class="tw"><table><tr><th>ID</th><th>Hipótesis / mejora</th><th>Origen</th><th>Estado</th><th>Dueño</th><th>Resultado</th></tr>';
+    for (const r of B) h += '<tr><td class="mono">' + esc(r.id) + '</td><td>' + esc(r.hipotesis) + '</td><td class="muted">' + esc(r.origen) + '</td><td><span class="chip ' + (cls[r.tono] || "info") + '">' + esc(r.estado) + '</span></td><td class="muted">' + esc(r.dueno) + '</td><td class="muted">' + esc(r.resultado) + '</td></tr>';
+    h += '</table></div></section>';
+    return h;
+  }
+
+  /* ---------- 8. Cierres ---------- */
+  function secCierres(T) {
+    let h = '<section class="card" id="s8"><h2><span class="no">08</span> Corrida 2 · cierres y post-mortem</h2>';
+    const C = T && T.cierres;
+    if (!C) return h + '<p class="empty">' + ND + '</p></section>';
+    if (!C.length) return h + '<p class="empty">Aún no hay cierres.</p></section>';
+    const nver = C.filter((x) => x.rVerificable).length;
+    h += '<div class="sub" style="margin-bottom:8px"><b class="mono">' + nver + '/' + C.length + '</b> cierres con R verificable. «R no verificable» = entrada adoptada tarde (R sin base confiable).</div>';
+    h += '<div class="tw"><table><tr><th>#</th><th>Modelo</th><th>Activo</th><th class="r">P&L</th><th>R</th><th>Salida</th><th>Causa resumida (post-mortem)</th></tr>';
+    for (const c of C.slice().reverse()) {
+      h += '<tr><td class="mono dim">' + esc(c.n) + '</td><td>' + esc(c.modelo ?? ND) + '</td><td><span class="tag ' + (c.lado === "short" ? "sh" : "lg") + '">' + (c.lado === "short" ? "C" : "L") + '</span>$' + esc(c.simbolo) + '<div class="dim" style="font-size:11px">' + esc(dayOnly(c.cerrado)) + '</div></td>';
+      h += '<td class="r mono ' + tone(c.pnl) + '">' + esc(isNum(c.pnl) ? susd(c.pnl) : ND) + '</td>';
+      h += '<td>' + (c.rVerificable ? '<span class="mono ' + tone(c.r) + '">' + esc(rr(c.r)) + '</span>' : '<span class="chip warn">R no verificable</span>') + '</td>';
+      h += '<td class="muted">' + esc(c.motivo || ND) + '</td><td class="muted" style="min-width:230px">' + (c.causa ? esc(c.causa) : '<span class="dim">' + ND + ' (sin post-mortem aún)</span>') + '</td></tr>';
+    }
+    h += '</table></div><p class="note">Resúmenes de /postmortem/bitacora.md. Con n=10 todo es descriptivo, no estadístico.</p></section>';
+    return h;
+  }
+
+  /* ---------- 9. Cambios y archivo ---------- */
+  function secCambios(T) {
+    let h = '<section class="card" id="s9"><h2><span class="no">09</span> Registro de cambios de parámetros · últimos 5</h2>';
+    const L = T && T.cambios;
+    if (!L) return h + '<p class="empty">' + ND + '</p></section>';
+    for (const c of L) {
+      h += '<div class="clog"><div class="h"><span class="d">' + esc(c.fecha) + ' CDMX</span>' + (c.etiqueta ? '<span class="tag">' + esc(c.etiqueta) + '</span>' : '') + '</div><div>' + esc(c.titulo) + '</div>' + (c.rollback ? '<div class="rb">↩ Rollback: ' + esc(c.rollback) + '</div>' : '') + '</div>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  function renderArchive(data, f3) {
     const p = data.pool || {};
     const m = p.metrics || {};
-    const pf = m.profitFactorInfinite ? "∞" : (m.profitFactor == null ? "—" : Number(m.profitFactor).toFixed(2));
     const contrib = p.contributions || [];
     const maxAbs = Math.max(0.01, ...contrib.map((c) => Math.abs(c.pnl || 0)));
     const opens = p.openPositions || [];
     const trades = data.closedTrades || [];
-    const fx = f3.fxMxnPerUsd || 19.6598;
-    const capitalMxn = f3.capitalMxn != null ? f3.capitalMxn : (f3.startingMxn != null ? f3.startingMxn : 300);
-    const capitalUsd = f3.capitalUsd != null ? f3.capitalUsd : (f3.startingUsd != null ? f3.startingUsd : 15.26);
-    const contributedMxn = f3.contributedMxn != null ? f3.contributedMxn : 0;
-    const eqMxn = f3.equityMxn != null ? f3.equityMxn : (f3.equity != null ? Math.round(f3.equity * fx * 100) / 100 : 300);
-    const cashMxn = f3.cashMxn != null ? f3.cashMxn : (f3.cash != null ? Math.round(f3.cash * fx * 100) / 100 : 300);
-    const pnlMxn = f3.pnlMxn != null ? f3.pnlMxn : (f3.pnl != null ? Math.round(f3.pnl * fx * 100) / 100 : 0);
-    const todayMxn = f3.todayPnlMxn != null ? f3.todayPnlMxn : (f3.todayPnl != null ? Math.round(f3.todayPnl * fx * 100) / 100 : 0);
-    const wins = m3.wins ?? 0;
-    const losses = m3.losses ?? 0;
-    const closed = m3.closed ?? 0;
-
+    const signed = susd, money = usd, pctf = (n, d) => pct(n, d), tone2 = tone;
+    const moneyMxn = mxn;
+    const share = (n) => ((n || 0) * 100).toFixed(1) + "%";
     let html = "";
-    html += '<section class="panel">';
-    html += '<div class="label">FONDO 300 · UN SOLO PORTAFOLIO · ' + esc(moneyMxn(capitalMxn)) + ' APORTADOS · SOLO PAPEL</div>';
-    if (f3.id) {
-      html += '<div class="equity ' + tone(f3.pnl) + '">' + esc(moneyMxn(eqMxn)) + '</div>';
-      html += '<div class="sub"><span class="muted">' + esc(money(f3.equity)) + ' USD</span> · ';
-      html += '<span class="' + tone(f3.pnl) + '">' + esc(signedMxn(pnlMxn)) + ' / ' + esc(signed(f3.pnl)) + ' (' + esc(pct(f3.returnPct, 2)) + ') vs capital aportado</span></div>';
-      html += '<div class="row">';
-      html += '<span>Capital inicial ' + esc(moneyMxn(f3.startingMxn || 300)) + (contributedMxn ? ' · aportaciones +' + esc(moneyMxn(contributedMxn)) : '') + ' · capital aportado ' + esc(moneyMxn(capitalMxn)) + ' / ' + esc(money(capitalUsd)) + '</span>';
-      html += '</div><div class="row">';
-      html += '<span>Hoy <span class="' + tone(f3.todayPnl) + '">' + esc(signedMxn(todayMxn)) + '</span></span>';
-      html += '<span>Efectivo ' + esc(moneyMxn(cashMxn)) + ' · ' + esc(money(f3.cash)) + '</span>';
-      html += '<span>' + esc(f3.status || "") + '</span>';
-      html += '</div>';
-    } else {
-      html += '<p class="empty">Todavía no llega el snapshot del Fondo 300. Reintenta en un minuto.</p>';
-    }
-    html += '</section>';
-
-    html += '<section class="grid">';
-    const boxes = [
-      ["CERRADAS", String(closed), ""],
-      ["GANADAS", String(wins), "up"],
-      ["PERDIDAS", String(losses), "down"],
-      ["% ACIERTO", m3.winRate == null ? "—" : Math.round(m3.winRate) + "%", ""],
-      ["CAÍDA MÁX", m3.maxDrawdownPct == null ? "—" : "−" + Number(m3.maxDrawdownPct).toFixed(1) + "%", "down"],
-      ["ABIERTAS", String(m3.openCount ?? (f3.openPositions || []).length), ""],
-    ];
-    for (const [lab, val, cls] of boxes) {
-      html += '<div class="box"><div class="label">' + lab + '</div><div class="v ' + cls + '">' + esc(val) + '</div></div>';
-    }
-    html += '</section>';
-
-    if ((f3.models || []).length) {
-      html += '<section class="panel" style="margin-top:12px"><div class="label">MODELOS QUE ALIMENTAN EL FONDO</div>';
-      for (const s of f3.models) {
-        html += '<div class="line"><span>' + esc(s.short || "") + ' · ' + esc(s.name || "") + ' · ' + (s.enabled ? Math.round((s.weight || 0) * 100) + "%" : "OFF") + '</span>';
-        html += '<span class="' + tone(s.pnl || 0) + '">' + esc(evs(s.evBlendR)) + ' mezclado · papel ' + (s.paperN ? esc(evs(s.paperEvR)) + " · " + (s.paperWins || 0) + "/" + s.paperN : "0/0") + '</span></div>';
-      }
-      html += '</section>';
-    }
-
-    html += '<section class="panel"><div class="label">CURVA DEL FONDO 300</div>';
-    html += '<svg class="curve" id="curve300" preserveAspectRatio="none"></svg>';
-    html += '<div id="chartcap"><span>línea punteada = ' + esc(money(capitalUsd)) + ' / ' + esc(moneyMxn(capitalMxn)) + ' aportados</span></div></section>';
-
-    html += '<section class="panel"><div class="label">LÍMITES DE RIESGO</div><div class="row">';
-    html += '<span>Tope diario −' + (rk3.dailyLossLimitPct || 10) + '% · hoy ' + esc(signed(rk3.todayPnl)) + (rk3.dailyHalted ? ' · frenado' : '') + '</span>';
-    html += '<span>Freno −' + (rk3.killSwitchDdPct || 20) + '% · caída ' + Number(rk3.drawdownPct || 0).toFixed(1) + '%' + (rk3.killed ? ' · activado' : '') + '</span>';
-    html += '<span>Piso ' + esc(money(rk3.equityFloorUsd || 2)) + (rk3.floorHit ? ' · tocado' : '') + '</span>';
-    if (rk3.minTradeUsd) html += '<span>Mínimo ' + esc(money(rk3.minTradeUsd)) + '</span>';
-    html += '</div>';
-    html += '<p class="empty" style="margin-top:8px">Reglas de esta corrida: no recomprar una moneda en las 24 h siguientes a que toque su stop; no recomprar más de 15% arriba de su última venta; solo 1 posición abierta mientras la caída desde el máximo pase de 10% (si no, máx. 2).</p>';
-    const lpx = f3.lpExempt || {};
-    const lpxN = (lpx.open || 0) + (lpx.closed || 0);
-    if (lpxN > 0) {
-      html += '<p class="empty">LP exento (Meteora DAMM v2 / Raydium CLMM, métrica no aplica): ' + (lpx.open || 0) + ' abierta(s) · ' + (lpx.closed || 0) + ' cierres · ' + (lpx.wins || 0) + 'G/' + (lpx.losses || 0) + 'P';
-      if (lpx.closed) html += ' · ' + esc(signed(lpx.pnl));
-      html += '. Se miden aparte; PumpSwap y el resto siguen con veto de LP ≥90%.</p>';
-    } else {
-      html += '<p class="empty">En papel: el veto de LP ≥90% no se aplica en Meteora DAMM v2 ni Raydium CLMM (se etiquetan lpExempt y se miden aparte). PumpSwap y el resto siguen igual.</p>';
-    }
-    html += '</section>';
-
-    html += '<section class="panel"><div class="label">POSICIONES ABIERTAS · FONDO 300</div>';
-    const fopens = f3.openPositions || [];
-    if (!fopens.length) html += '<p class="empty">Ninguna. El fondo espera una señal de E o del Radar.</p>';
-    else {
-      for (const o of fopens) {
-        const oExempt = Array.isArray(o.tags) && o.tags.indexOf("lpExempt") >= 0;
-        html += '<div class="line"><span><span class="tag">' + esc(o.model || o.sleeve || "") + '</span>' + (o.side === "short" ? '<span class="tag sh">SHORT</span>' : '<span class="tag lg">LONG</span>') + esc(o.symbol) + (oExempt ? '<span class="tag">LP exento</span>' : '') + '</span>';
-        html += '<span class="' + tone(o.pnl) + '">' + esc(signed(o.pnl)) + ' (' + esc(pct(o.pnlPct, 1)) + ')</span></div>';
-      }
-    }
-    html += '</section>';
-
-    html += '<section class="panel"><div class="label">CIERRES · MODELO QUE LOS ORIGINÓ</div>';
-    const ftrades = f3.recentTrades || [];
-    if (!ftrades.length) html += '<p class="empty">0 ganadas · 0 perdidas. Todavía no hay operaciones de este fondo.</p>';
-    else {
-      for (const tr of ftrades) {
-        const short = (f3.models || []).find((x) => x.id === tr.modelId);
-        const trExempt = (Array.isArray(tr.tags) && tr.tags.indexOf("lpExempt") >= 0) || (typeof tr.reason === "string" && /\btag lpExempt\b/.test(tr.reason));
-        html += '<div class="line"><span><span class="tag">' + esc((short && short.short) || tr.modelId || "") + '</span>' + esc(tr.symbol) + (trExempt ? '<span class="tag">LP exento</span>' : '');
-        html += (tr.rMultiple != null ? ' <span class="muted">' + (tr.rMultiple >= 0 ? "+" : "") + Number(tr.rMultiple).toFixed(2) + 'R</span>' : '');
-        html += (tr.closedAt ? ' <span class="muted">' + esc(dayTime(tr.closedAt)) + '</span>' : '');
-        if (tr.reason) html += ' <span class="muted">· ' + esc(tr.reason) + '</span>';
-        html += '</span><span class="' + tone(tr.realizedPnl) + '">' + esc(signed(tr.realizedPnl)) + ' (' + esc(pct(tr.pnlPct, 1)) + ')</span></div>';
-      }
-    }
-    html += '</section>';
-
-    if ((f3.weightLog || []).length) {
-      html += '<section class="panel"><div class="label">EVOLUCIÓN DE PESOS</div>';
-      for (const c of f3.weightLog) {
-        const be = (c.before || {})["committee-e"], ae = (c.after || {})["committee-e"];
-        const br = (c.before || {}).radar, ar = (c.after || {}).radar;
-        html += '<div class="line"><span>' + (c.ts ? esc(dayTime(c.ts)) : "") + ' · E ' + Math.round((be || 0) * 100) + '% → ' + Math.round((ae || 0) * 100) + '% · Radar ' + Math.round((br || 0) * 100) + '% → ' + Math.round((ar || 0) * 100) + '%' + (c.rolledBack ? ' · revertido' : '') + '</span><span class="muted">' + esc(c.reason || "") + '</span></div>';
-      }
-      html += '</section>';
-    }
-
-    const tun = data.tunnelUrl;
-    if (data.tunnelUp && tun) {
-      html += '<a class="full" href="' + esc(tun) + '" rel="noopener noreferrer">VISTA COMPLETA (túnel en vivo)</a>';
-    } else {
-      html += '<div class="full off">VISTA COMPLETA NO DISPONIBLE (el túnel no está en línea)</div>';
-    }
-
     // Historical 8-book pool, collapsed.
     const runs = f3.runs || [];
     if (runs.length) {
@@ -445,7 +626,7 @@
       html += '<div class="contrib"><div class="top"><div class="name"><span class="muted">' + (c.rank || "") + '. </span>';
       html += '<span class="up">' + esc(c.short) + '</span> <span class="muted">' + esc(detail) + '</span></div>';
       html += '<div class="' + tone(c.pnl) + '">' + esc(signed(c.pnl)) + ' · ' + (c.contributionPp > 0 ? "+" : "") + Number(c.contributionPp || 0).toFixed(2) + ' pp</div></div>';
-      html += '<div class="bar"><div class="neg"><i style="width:' + left.toFixed(1) + '%"></i></div><div class="pos"><i style="width:' + right.toFixed(1) + '%"></i></div></div>';
+      html += '<div class="bar2"><div class="neg"><i style="width:' + left.toFixed(1) + '%"></i></div><div class="pos"><i style="width:' + right.toFixed(1) + '%"></i></div></div>';
       html += '<div class="meta"><span>' + esc(money(c.equity)) + '</span><span>peso ' + esc(share(c.weight)) + '</span>';
       html += '<span>hoy <span class="' + tone(c.todayPnl) + '">' + esc(signed(c.todayPnl)) + '</span></span>';
       html += '<span>' + (c.closed || 0) + ' cerradas' + (c.openCount ? ' · ' + c.openCount + ' abiertas' : '') + '</span>';
@@ -488,46 +669,60 @@
     }
     html += '</section></details>';
 
+    return html;
+  }
+
+  function render(data, stale) {
+    const f3 = data.fondo300 || {};
+    const T = data.terminal || null;
+    let html = "";
+    html += safeSection("01 Fondo 300", () => secFondo(data, T, f3));
+    html += safeSection("02 Posición abierta", () => secPosicion(T, f3));
+    html += safeSection("03 Modelos", () => secModelos(T));
+    html += safeSection("04 Régimen", () => secRegimen(T));
+    html += safeSection("05 Ruta a dinero real", () => secReal(T));
+    html += safeSection("06 Equipo", () => secEquipo(T));
+    html += safeSection("07 Backlog", () => secBacklog(T));
+    html += safeSection("08 Cierres", () => secCierres(T));
+    html += safeSection("09 Cambios", () => secCambios(T));
+    const tun = data.tunnelUrl;
+    html += (data.tunnelUp && tun) ? '<a class="full" href="' + esc(tun) + '" rel="noopener noreferrer">VISTA COMPLETA (túnel en vivo)</a>' : '<a class="full off">VISTA COMPLETA NO DISPONIBLE (el túnel no está en línea)</a>';
+    try { html += renderArchive(data, f3); } catch (e) { html += '<details class="archive"><summary>Archivo histórico</summary><p class="empty">' + ND + '</p></details>'; }
     $("app").innerHTML = html;
-    if ($("curve300")) drawCurve($("curve300"), f3.curve || [], capitalUsd);
-    if ($("curve")) drawCurve($("curve"), data.curve || [], p.startingBalance || 840);
+    try { drawCurve($("curve300"), f3.curve || [], isNum(f3.capitalUsd) ? f3.capitalUsd : (f3.startingUsd || 0)); } catch (_) {}
+    try { drawCurve($("curve"), data.curve || [], (data.pool || {}).startingBalance || 840); } catch (_) {}
 
     const pub = data.publishedAt || data.sourceUpdatedAt;
     const age = pub ? Math.max(0, Math.round((Date.now() - pub) / 1000)) : null;
-    const led = $("led");
-    led.className = "led " + (stale || (age != null && age > 300) ? "warn" : "on");
-    let fresh = "actualizado " + (pub ? clock(pub) : "—") + " (hora CDMX)";
-    if (age != null) fresh += age < 90 ? " · hace " + age + "s" : " · hace " + Math.round(age / 60) + " min";
-    if (stale) fresh += " · datos en caché";
+    $("led").className = "led " + (stale || (age != null && age > 300) ? "warn" : "on");
+    let fresh = "actualizado " + (pub ? clock(pub) : ND) + " CDMX";
+    if (age != null) fresh += age < 90 ? " · hace " + age + " s" : " · hace " + Math.round(age / 60) + " min";
+    if (stale) fresh += " · caché";
     $("fresh").textContent = fresh;
   }
 
   function showBanner(msg, err) {
     const b = $("banner");
     if (!msg) { b.hidden = true; b.textContent = ""; return; }
-    b.hidden = false;
-    b.className = "banner" + (err ? " err" : "");
-    b.textContent = msg;
+    b.hidden = false; b.className = "banner" + (err ? " err" : ""); b.textContent = msg;
   }
 
   async function refresh() {
     try {
       const data = await loadSnapshot();
-      if (!data || !data.pool) throw new Error("snapshot incompleto");
+      if (!data || typeof data !== "object") throw new Error("snapshot incompleto");
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
       render(data, false);
       const age = Date.now() - (data.publishedAt || 0);
-      if (age > 5 * 60 * 1000) {
-        showBanner("Los datos tienen más de 5 minutos. El publicador del bot puede estar detenido.", false);
-      } else {
-        showBanner("");
-      }
+      if (age > 5 * 60 * 1000) showBanner("Los datos tienen más de 5 minutos. El publicador del bot puede estar detenido.", false);
+      else if (!data.terminal) showBanner("El snapshot todavía no trae los datos de gobierno (n/d en varias secciones).", false);
+      else showBanner("");
     } catch (e) {
       let cached = null;
       try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (_) {}
-      if (cached && cached.pool) {
+      if (cached && typeof cached === "object") {
         render(cached, true);
-        showBanner("No pude refrescar ahora. Muestro la última copia guardada en este teléfono.", true);
+        showBanner("No pude refrescar ahora. Muestro la última copia guardada en este dispositivo.", true);
       } else {
         $("led").className = "led off";
         $("fresh").textContent = "sin datos";
